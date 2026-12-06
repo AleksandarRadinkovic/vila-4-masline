@@ -1,0 +1,219 @@
+{
+  "/images/hero/vila-bazen-hero.webp": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      640,
+      1080,
+      1600,
+      1920
+    ]
+  },
+  "/images/pecenjara/ljetnikovac-01.webp": {
+    "width": 1600,
+    "height": 2400,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/pecenjara/ljetnikovac-enterijer-01.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/pecenjara/pecenjara-01.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/pecenjara/ljetnikovac-detalj-01.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/vila/vrt-masline-01.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/vila/vrt-masline-02.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/vila/terasa-01.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/vila/dnevni-boravak-01.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/vila/kuhinja-01.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/vila/vila-dron-01.webp": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/vila/vila-dron-02.webp": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/bazen/bazen-dron-01.webp": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/bazen/bazen-01.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/bazen/bazen-02.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/bazen/bazen-ljetnikovac-01.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/spa/spa-jacuzzi-sauna-01.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/spa/spa-jacuzzi-01.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/spa/spa-sauna-01.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/spa/spa-kupatilo-01.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/tereni/teren-kosarka-01.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/tereni/stoni-tenis-01.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/sobe/soba-01.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/sobe/soba-02.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  }
+}

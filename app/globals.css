@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+/*
+ * Paleta izvučena iz loga (Vila 4 Masline & Spa):
+ *   tamnozelena slova #436149 → "pine", zlatni luk → "gold",
+ *   masline/linije #7d7d17 → "olive", traka beskonačnosti → "teal".
+ * Sve boje sajta su ovdje.
+ */
+@theme {
+  --color-cream: #f7f3eb;
+  --color-sand: #ede5d6;
+  --color-stone: #d5cab6;
+  --color-pine-50: #eef2ee;
+  --color-pine-200: #c3d0c4;
+  --color-pine-400: #7d9582;
+  --color-pine-600: #436149;
+  --color-pine-800: #2c4231;
+  --color-pine-900: #1d2b21;
+  --color-olive: #7d7d17;
+  --color-teal: #0e6464;
+  --color-ink: #1c231e;
+  --color-ink-soft: #4b544d;
+  --color-gold: #c49a3a;
+  --color-gold-soft: #e3c77e;
+  /* tamnije zlato za tekst na svijetloj pozadini (kontrast ≥ 4.5:1) */
+  --color-gold-ink: #7f6118;
+
+  --font-serif: var(--font-serif-display), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-pine-200);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  .h-display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.85rem 1.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    transition:
+      background-color 0.3s var(--ease-soft),
+      color 0.3s var(--ease-soft),
+      border-color 0.3s var(--ease-soft),
+      transform 0.3s var(--ease-soft);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-primary {
+    background: var(--color-pine-800);
+    color: var(--color-cream);
+  }
+  .btn-primary:hover {
+    background: var(--color-pine-900);
+  }
+  .btn-gold {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+  .btn-gold:hover {
+    background: var(--color-gold-soft);
+  }
+  .btn-ghost-light {
+    border: 1px solid rgb(246 242 234 / 0.55);
+    color: var(--color-cream);
+  }
+  .btn-ghost-light:hover {
+    background: rgb(246 242 234 / 0.12);
+    border-color: var(--color-cream);
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-pine-800);
+    color: var(--color-pine-800);
+  }
+  .btn-ghost:hover {
+    background: var(--color-pine-800);
+    color: var(--color-cream);
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s var(--ease-soft);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+
+  .field {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-stone);
+    padding: 0.7rem 0;
+    font-size: 1rem;
+    color: var(--color-ink);
+    border-radius: 0;
+    transition: border-color 0.3s var(--ease-soft);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-pine-800);
+  }
+  .field::placeholder {
+    color: #9a9888;
+  }
+  .label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+}
+
+/* Suptilne animacije pri skrolu (components/Reveal.tsx dodaje klase).
+   Bez JavaScripta i uz "reduce motion" sadržaj je odmah vidljiv. */
+.reveal-on [data-reveal] {
+  transition:
+    opacity 0.9s var(--ease-soft),
+    transform 0.9s var(--ease-soft);
+}
+.reveal-on [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.reveal-on [data-reveal="fade"]:not(.is-in) {
+  transform: none;
+}
+
+
+/* Placeholder dok slika ne stigne */
+.ph {
+  background:
+    radial-gradient(120% 90% at 20% 10%, rgb(255 255 255 / 0.35), transparent 60%),
+    radial-gradient(90% 80% at 85% 90%, rgb(58 63 43 / 0.35), transparent 65%),
+    linear-gradient(135deg, #c3d0c4, #7d9582 55%, #436149);
+}

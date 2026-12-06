@@ -11,6 +11,31 @@ export type InquiryState = {
 
 const clean = (v: FormDataEntryValue | null, max = 200) => String(v ?? "").trim().slice(0, max);
 
+const msg = {
+  sr: {
+    name: "Unesite ime.",
+    phone: "Unesite broj telefona.",
+    email: "Email adresa nije ispravna.",
+    guests: "Unesite broj.",
+    date: "Datum nije ispravan.",
+    check: "Provjerite označena polja.",
+    notConfigured: "Slanje emailom trenutno nije dostupno — pošaljite upit preko WhatsApp-a ili Vibera, ili nas pozovite.",
+    failed: "Upit nije poslat zbog tehničke greške. Pokušajte ponovo ili nas pozovite / pišite na Viber.",
+    ok: "Hvala! Upit je poslat — javićemo vam se uskoro.",
+  },
+  en: {
+    name: "Please enter your name.",
+    phone: "Please enter a phone number.",
+    email: "This email address isn't valid.",
+    guests: "Please enter a number.",
+    date: "This date isn't valid.",
+    check: "Please check the highlighted fields.",
+    notConfigured: "Email enquiries aren't available right now — please message us on WhatsApp or Viber, or give us a call.",
+    failed: "Your enquiry couldn't be sent due to a technical error. Please try again, call us or message us on Viber.",
+    ok: "Thank you! Your enquiry has been sent — we'll get back to you soon.",
+  },
+};
+
 const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
@@ -33,19 +58,22 @@ export async function sendInquiry(_prev: InquiryState, formData: FormData): Prom
   const guests = clean(formData.get("guests"), 4);
   const message = clean(formData.get("message"), 3000);
 
+  const en = clean(formData.get("lang"), 4) === "en";
+  const m = en ? msg.en : msg.sr;
+
   const fieldErrors: InquiryState["fieldErrors"] = {};
-  if (name.length < 2) fieldErrors.name = "Unesite ime.";
-  if (phone.replace(/[^\d]/g, "").length < 6) fieldErrors.phone = "Unesite broj telefona.";
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fieldErrors.email = "Email adresa nije ispravna.";
-  if (guests && !/^\d{1,3}$/.test(guests)) fieldErrors.guests = "Unesite broj.";
-  if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) fieldErrors.date = "Datum nije ispravan.";
-  if (Object.keys(fieldErrors).length) return { status: "error", message: "Provjerite označena polja.", fieldErrors };
+  if (name.length < 2) fieldErrors.name = m.name;
+  if (phone.replace(/[^\d]/g, "").length < 6) fieldErrors.phone = m.phone;
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fieldErrors.email = m.email;
+  if (guests && !/^\d{1,3}$/.test(guests)) fieldErrors.guests = m.guests;
+  if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) fieldErrors.date = m.date;
+  if (Object.keys(fieldErrors).length) return { status: "error", message: m.check, fieldErrors };
 
   const { RESEND_API_KEY, INQUIRY_TO_EMAIL, INQUIRY_FROM_EMAIL } = process.env;
   if (!RESEND_API_KEY || !INQUIRY_TO_EMAIL) {
     return {
       status: "not-configured",
-      message: "Slanje emailom trenutno nije dostupno — pošaljite upit preko WhatsApp-a ili Vibera, ili nas pozovite.",
+      message: m.notConfigured,
     };
   }
 
@@ -63,6 +91,7 @@ export async function sendInquiry(_prev: InquiryState, formData: FormData): Prom
     ["Datum", dateFmt],
     ["Broj gostiju", guests || "—"],
     ["Poruka", message || "—"],
+    ["Jezik sajta", en ? "engleski" : "srpski"],
   ];
 
   const html = `<h2 style="font-family:Georgia,serif;color:#2c4231">Novi upit — ${escapeHtml(site.name)}</h2>
@@ -79,7 +108,7 @@ ${rows.map(([k, v]) => `<tr><td style="color:#4b544d;vertical-align:top"><b>${k}
         from: INQUIRY_FROM_EMAIL || `${site.name} <onboarding@resend.dev>`,
         to: INQUIRY_TO_EMAIL.split(",").map((s) => s.trim()),
         reply_to: email || undefined,
-        subject: `Upit: ${pkgName} — ${name}${date ? `, ${dateFmt}` : ""}`,
+        subject: `${en ? "Upit (EN)" : "Upit"}: ${pkgName} — ${name}${date ? `, ${dateFmt}` : ""}`,
         html,
         text,
       }),
@@ -90,9 +119,9 @@ ${rows.map(([k, v]) => `<tr><td style="color:#4b544d;vertical-align:top"><b>${k}
     console.error("Slanje upita nije uspjelo", err);
     return {
       status: "error",
-      message: "Upit nije poslat zbog tehničke greške. Pokušajte ponovo ili nas pozovite / pišite na Viber.",
+      message: m.failed,
     };
   }
 
-  return { status: "success", message: "Hvala! Upit je poslat — javićemo vam se uskoro." };
+  return { status: "success", message: m.ok };
 }

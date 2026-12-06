@@ -1,0 +1,214 @@
+/**
+ * Dvojezični sajt: srpski (podrazumijevani, bez prefiksa) i engleski (/en).
+ * Rute: "/" ↔ "/en", "/paketi" ↔ "/en/packages", "/paketi/[slug]" ↔ "/en/packages/[slug]".
+ * Svi tekstovi interfejsa (dugmad, meni, forma, footer) su u `ui` ispod; sadržaj stranica je u content/<lang>/.
+ */
+
+export type Lang = "sr" | "en";
+export const langs: Lang[] = ["sr", "en"];
+
+export function langFromPath(pathname: string | null | undefined): Lang {
+  return pathname === "/en" || pathname?.startsWith("/en/") ? "en" : "sr";
+}
+
+/** Početna stranica jezika */
+export const homeHref = (lang: Lang) => (lang === "en" ? "/en" : "/");
+/** Lista paketa */
+export const packagesHref = (lang: Lang) => (lang === "en" ? "/en/packages" : "/paketi");
+/** Pojedinačni paket */
+export const packageHref = (lang: Lang, slug: string) => `${packagesHref(lang)}/${slug}`;
+/** Sekcija na početnoj, npr. section(lang, "upit") */
+export const sectionHref = (lang: Lang, id: string) => `${lang === "en" ? "/en" : "/"}#${id}`;
+
+/** Ista stranica na drugom jeziku (za prekidač SR / EN) */
+export function switchLangPath(pathname: string, to: Lang): string {
+  const from = langFromPath(pathname);
+  if (from === to) return pathname;
+  if (to === "en") {
+    if (pathname === "/") return "/en";
+    if (pathname.startsWith("/paketi")) return pathname.replace(/^\/paketi/, "/en/packages");
+    return `/en${pathname}`;
+  }
+  if (pathname === "/en") return "/";
+  if (pathname.startsWith("/en/packages")) return pathname.replace(/^\/en\/packages/, "/paketi");
+  return pathname.replace(/^\/en/, "") || "/";
+}
+
+/** hreflang za metadata (alternates.languages) */
+export function alternates(srPath: string, enPath: string, lang: Lang) {
+  return {
+    canonical: lang === "en" ? enPath : srPath,
+    languages: { "sr-BA": srPath, en: enPath, "x-default": srPath },
+  };
+}
+
+export const ui = {
+  sr: {
+    skip: "Preskoči na sadržaj",
+    homeAria: "naslovna",
+    nav: [
+      { id: "o-vili", label: "O vili" },
+      { id: "sadrzaji", label: "Sadržaji" },
+      { id: "paketi", label: "Paketi" },
+      { id: "prilike", label: "Prilike" },
+      { id: "galerija", label: "Galerija" },
+      { id: "lokacija", label: "Lokacija" },
+    ],
+    navMain: "Glavna navigacija",
+    navMobile: "Mobilna navigacija",
+    inquiry: "Upit",
+    sendInquiry: "Pošaljite upit",
+    sendInquiryPackage: "Pošaljite upit za ovaj paket",
+    openMenu: "Otvori meni",
+    closeMenu: "Zatvori meni",
+    call: "Pozovi",
+    langLabel: "Jezik",
+    mobileBar: { call: "Pozovi", viber: "Viber", inquiry: "Upit" },
+    footer: { packages: "Paketi", contact: "Kontakt" },
+    home: "Naslovna",
+    packages: "Paketi",
+    allPackages: "Svi paketi",
+    otherPackages: "Ostali paketi",
+    details: "Detalji",
+    aboutPackage: "o paketu",
+    included: "Uključeno",
+    mayInclude: "Može obuhvatiti, prema dogovoru",
+    notIncludedShort: "nije uključeno",
+    packageIncludes: "Paket obuhvata",
+    packageMayInclude: "Paket može obuhvatiti",
+    flexibleNote: "Sadržaj paketa dogovaramo prema vašim željama.",
+    notIncluded: "Nije uključeno",
+    pricesOnRequest: "Cijene i dostupne termine šaljemo na upit.",
+    pricesOnRequestLong: "Cijene i dostupne termine šaljemo na upit, prema paketu, datumu i broju gostiju.",
+    arrangeService: "Dogovorite uslugu",
+    openMaps: "Otvori u Google Maps",
+    callOrWrite: "Pozovite ili pišite na Viber i WhatsApp.",
+    breadcrumb: "Putanja",
+    allPackagesSr: "Svi paketi",
+    packagesHeroTitle: "Ekskluzivni paketi odmora, uživanja i posebnih doživljaja",
+    servicesJoin: " i ",
+    mapLoading: "Učitavanje mape…",
+    mapTitle: "Mapa",
+    gallery: {
+      open: "Otvori fotografiju",
+      dialog: "Galerija",
+      close: "Zatvori",
+      prev: "Prethodna fotografija",
+      next: "Sljedeća fotografija",
+    },
+    form: {
+      name: "Ime i prezime *",
+      phone: "Telefon *",
+      email: "Email",
+      package: "Paket",
+      undecided: "Još nisam odlučio/la",
+      packagesGroup: "Paketi",
+      servicesGroup: "Posebne usluge",
+      date: "Željeni datum",
+      guests: "Broj gostiju",
+      message: "Poruka",
+      messagePlaceholder: "Povod, broj noćenja, posebne želje (doručak, organizovano pečenje…)",
+      sending: "Šaljem…",
+      submit: "Pošaljite upit",
+      or: "ili",
+      copied: "Poruka je kopirana — zalijepite je u Viber razgovor.",
+      hint: "WhatsApp i Viber otvaraju poruku sa podacima iz forme. Cijene i dostupnost šaljemo na upit.",
+      sentEyebrow: "Upit je poslat",
+      thanks: "Hvala vam!",
+      urgent: (phone: string) => `Ako je hitno, pozovite nas na ${phone}.`,
+      msgHello: (name: string) => `Pozdrav, zanima me rezervacija u vili ${name}.`,
+      msgPackage: "Paket",
+      msgDate: "Datum",
+      msgGuests: "Broj gostiju",
+    },
+    notFound: {
+      title: "Ova stranica ne postoji",
+      text: "Možda je link zastario. Vratite se na naslovnu ili pogledajte naše pakete.",
+    },
+  },
+  en: {
+    skip: "Skip to content",
+    homeAria: "home",
+    nav: [
+      { id: "o-vili", label: "The villa" },
+      { id: "sadrzaji", label: "Amenities" },
+      { id: "paketi", label: "Packages" },
+      { id: "prilike", label: "Occasions" },
+      { id: "galerija", label: "Gallery" },
+      { id: "lokacija", label: "Location" },
+    ],
+    navMain: "Main navigation",
+    navMobile: "Mobile navigation",
+    inquiry: "Enquire",
+    sendInquiry: "Send an enquiry",
+    sendInquiryPackage: "Enquire about this package",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    call: "Call",
+    langLabel: "Language",
+    mobileBar: { call: "Call", viber: "Viber", inquiry: "Enquire" },
+    footer: { packages: "Packages", contact: "Contact" },
+    home: "Home",
+    packages: "Packages",
+    allPackages: "All packages",
+    otherPackages: "Other packages",
+    details: "Details",
+    aboutPackage: "about the package",
+    included: "Included",
+    mayInclude: "May include, on request",
+    notIncludedShort: "not included",
+    packageIncludes: "The package includes",
+    packageMayInclude: "The package may include",
+    flexibleNote: "We tailor the package to your wishes.",
+    notIncluded: "Not included",
+    pricesOnRequest: "Prices and availability on request.",
+    pricesOnRequestLong: "Prices and available dates are sent on request, based on the package, date and number of guests.",
+    arrangeService: "Arrange this service",
+    openMaps: "Open in Google Maps",
+    callOrWrite: "Call us or message us on Viber and WhatsApp.",
+    breadcrumb: "Breadcrumb",
+    allPackagesSr: "All packages",
+    packagesHeroTitle: "Exclusive packages for rest, indulgence and special moments",
+    servicesJoin: " and ",
+    mapLoading: "Loading map…",
+    mapTitle: "Map",
+    gallery: {
+      open: "Open photo",
+      dialog: "Gallery",
+      close: "Close",
+      prev: "Previous photo",
+      next: "Next photo",
+    },
+    form: {
+      name: "Full name *",
+      phone: "Phone *",
+      email: "Email",
+      package: "Package",
+      undecided: "Not decided yet",
+      packagesGroup: "Packages",
+      servicesGroup: "Special services",
+      date: "Preferred date",
+      guests: "Number of guests",
+      message: "Message",
+      messagePlaceholder: "Occasion, number of nights, special wishes (breakfast, private BBQ…)",
+      sending: "Sending…",
+      submit: "Send enquiry",
+      or: "or",
+      copied: "Message copied — paste it into the Viber chat.",
+      hint: "WhatsApp and Viber open a message with the details from the form. Prices and availability on request.",
+      sentEyebrow: "Enquiry sent",
+      thanks: "Thank you!",
+      urgent: (phone: string) => `If it's urgent, call us on ${phone}.`,
+      msgHello: (name: string) => `Hello, I'm interested in a booking at ${name}.`,
+      msgPackage: "Package",
+      msgDate: "Date",
+      msgGuests: "Guests",
+    },
+    notFound: {
+      title: "This page doesn't exist",
+      text: "The link may be out of date. Go back to the home page or browse our packages.",
+    },
+  },
+} as const;
+
+export type Ui = (typeof ui)[Lang];

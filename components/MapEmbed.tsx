@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { mapsEmbedUrl } from "@/lib/site";
 
 /** Google Maps se učitava tek kad je mapa blizu ekrana (ne opterećuje prvi prikaz). */
-export function MapEmbed({ title }: { title: string }) {
+export function MapEmbed({ title, loadingText }: { title: string; loadingText: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [show, setShow] = useState(false);
 
@@ -36,7 +36,7 @@ export function MapEmbed({ title }: { title: string }) {
           allowFullScreen
         />
       ) : (
-        <div className="absolute inset-0 flex items-center justify-center text-sm text-ink-soft">Učitavanje mape…</div>
+        <div className="absolute inset-0 flex items-center justify-center text-sm text-ink-soft">{loadingText}</div>
       )}
     </div>
   );

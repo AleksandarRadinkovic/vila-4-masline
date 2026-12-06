@@ -2,52 +2,117 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { homeHref, type Lang, langs, sectionHref, switchLangPath, ui } from "@/lib/i18n";
 import { logo } from "@/lib/images";
-import { site } from "@/lib/site";
-import { CloseIcon, PhoneIcon } from "./Icons";
+import { mapsUrl, site, whatsappLink } from "@/lib/site";
+import { PhoneIcon, PinIcon, ViberIcon, WhatsAppIcon } from "./Icons";
 
-const nav = [
-  { href: "/#o-vili", label: "O vili" },
-  { href: "/#sadrzaji", label: "Sadržaji" },
-  { href: "/#paketi", label: "Paketi" },
-  { href: "/#prilike", label: "Prilike" },
-  { href: "/#galerija", label: "Galerija" },
-  { href: "/#lokacija", label: "Lokacija" },
-];
+/** Prekidač jezika: SR / EN — vodi na istu stranicu na drugom jeziku. */
+function LangSwitch({ lang, className = "", onNavigate }: { lang: Lang; className?: string; onNavigate?: () => void }) {
+  const pathname = usePathname() || "/";
+  return (
+    <div role="group" aria-label={ui[lang].langLabel} className={`flex items-center gap-1 ${className}`}>
+      {langs.map((l) => {
+        const active = l === lang;
+        return (
+          <Link
+            key={l}
+            href={switchLangPath(pathname, l)}
+            hrefLang={l === "en" ? "en" : "sr"}
+            lang={l === "en" ? "en" : "sr"}
+            aria-current={active ? "true" : undefined}
+            onClick={onNavigate}
+            className={`rounded-full px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.16em] transition-colors ${
+              active ? "bg-current/15" : "opacity-60 hover:opacity-100"
+            }`}
+          >
+            {l}
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
 
-export function Header() {
+export function Header({ lang }: { lang: Lang }) {
+  const t = ui[lang];
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const lastY = useRef(0);
 
+  // Pozadina nakon skrola + sakrivanje pri skrolu nadolje, pojavljivanje pri skrolu nagore
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        setScrolled(y > 40);
+        setHidden(y > 480 && y > lastY.current + 4);
+        if (y < lastY.current - 4 || y <= 480) setHidden(false);
+        lastY.current = y;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        document.documentElement.style.setProperty("--scroll", String(max > 0 ? Math.min(1, y / max) : 0));
+      });
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : "";
+    const root = document.documentElement;
+    root.classList.toggle("menu-open", open);
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.documentElement.style.overflow = "";
+      root.classList.remove("menu-open");
     };
   }, [open]);
 
+  // Zaključavanje skrola se skida odmah (prije navigacije), da bi Next mogao skrolovati na vrh nove stranice
+  const close = () => {
+    document.documentElement.classList.remove("menu-open");
+    setOpen(false);
+  };
   const solid = scrolled && !open;
+  const nav = t.nav.map((n) => ({ href: sectionHref(lang, n.id), label: n.label }));
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-500 ${
-        solid ? "bg-cream text-ink shadow-[0_1px_0_rgb(0_0_0/0.06)]" : "text-cream"
-      }`}
+      style={{ viewTransitionName: "site-header" }}
+      className={`fixed inset-x-0 top-0 z-50 transition-[color,translate] duration-500 ease-[var(--ease-soft)] ${
+        solid ? "text-ink" : "text-cream"
+      } ${hidden && !open ? "-translate-y-full" : ""}`}
     >
-      <div className="container-x flex h-16 items-center justify-between gap-6 md:h-20">
-        <Link href="/" aria-label={`${site.name} — naslovna`} className="relative block h-9 w-[204px] md:h-11 md:w-[249px]">
+      {/* Pozadina je poseban sloj: backdrop-filter na samom headeru bi "zarobio" fiksni mobilni meni */}
+      <span
+        aria-hidden
+        className={`absolute inset-0 bg-cream/90 shadow-[0_1px_0_rgb(0_0_0/0.06)] backdrop-blur-md transition-opacity duration-500 ${
+          solid ? "opacity-100" : "opacity-0"
+        }`}
+      />
+      <div className="container-x relative flex h-16 items-center justify-between gap-6 md:h-20">
+        <Link
+          href={homeHref(lang)}
+          onClick={close}
+          aria-label={`${site.name} — ${t.homeAria}`}
+          className="relative z-10 block h-9 w-[190px] sm:w-[204px] md:h-11 md:w-[249px]"
+        >
           <Image
             src={solid ? logo.horizontal.src : logo.horizontalLight.src}
             alt={site.name}
@@ -59,8 +124,8 @@ export function Header() {
           />
         </Link>
 
-        <nav aria-label="Glavna navigacija" className="hidden lg:block">
-          <ul className="flex items-center gap-8 text-[0.78rem] font-semibold uppercase tracking-[0.18em]">
+        <nav aria-label={t.navMain} className="hidden lg:block">
+          <ul className="flex items-center gap-6 whitespace-nowrap text-[0.74rem] font-semibold uppercase tracking-[0.16em] xl:gap-7">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="link-underline pb-1">
@@ -71,64 +136,100 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <LangSwitch lang={lang} className="hidden lg:flex" />
           <a
             href={site.phone.tel}
-            className={`hidden items-center gap-2 text-sm font-semibold tracking-wide md:flex ${solid ? "text-pine-800" : ""}`}
+            className={`hidden items-center gap-2 whitespace-nowrap text-sm font-semibold tracking-wide 2xl:flex ${solid ? "text-pine-800" : ""}`}
           >
             <PhoneIcon className="h-4 w-4" />
             {site.phone.display}
           </a>
-          <Link href="/#upit" className={`btn hidden min-h-0 py-2.5 sm:inline-flex ${solid ? "btn-primary" : "btn-ghost-light"}`}>
-            Upit
+          <Link
+            href={sectionHref(lang, "upit")}
+            onClick={close}
+            className={`btn hidden min-h-0 py-2.5 sm:inline-flex ${solid ? "btn-primary" : "btn-ghost-light"}`}
+          >
+            {t.inquiry}
           </Link>
           <button
+            ref={toggleRef}
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobilni-meni"
-            aria-label={open ? "Zatvori meni" : "Otvori meni"}
-            className="relative z-10 -mr-2 flex h-11 w-11 items-center justify-center lg:hidden"
+            aria-label={open ? t.closeMenu : t.openMenu}
+            className="burger relative z-10 -mr-2 flex h-11 w-11 items-center justify-center lg:hidden"
+            data-open={open || undefined}
           >
-            {open ? (
-              <CloseIcon className="h-6 w-6" />
-            ) : (
-              <span className="flex w-6 flex-col gap-[7px]" aria-hidden>
-                <span className="h-px w-full bg-current" />
-                <span className="h-px w-full bg-current" />
-              </span>
-            )}
+            <span aria-hidden className="relative block h-3 w-6">
+              <span className="burger-line top-0" />
+              <span className="burger-line bottom-0" />
+            </span>
           </button>
         </div>
       </div>
 
+      {/* Linija napretka skrola */}
+      <span
+        aria-hidden
+        className={`scroll-progress absolute bottom-0 left-0 h-[2px] w-full origin-left bg-gold transition-opacity duration-300 ${solid ? "opacity-100" : "opacity-0"}`}
+      />
+
       {/* Mobilni meni */}
       <div
         id="mobilni-meni"
-        hidden={!open}
-        className="fixed inset-0 -z-10 bg-pine-900 text-cream lg:hidden"
+        className="mobile-menu fixed inset-0 -z-10 flex flex-col bg-pine-900 text-cream lg:hidden"
+        data-open={open || undefined}
+        inert={!open}
+        aria-hidden={!open}
       >
-        <nav aria-label="Mobilna navigacija" className="container-x flex h-full flex-col justify-center pb-24 pt-24">
-          <ul className="space-y-5">
-            {[...nav, { href: "/#upit", label: "Pošaljite upit" }].map((item) => (
-              <li key={item.href}>
+        <div aria-hidden className="mobile-menu-glow pointer-events-none absolute inset-0" />
+        <nav
+          aria-label={t.navMobile}
+          className="container-x relative flex flex-1 flex-col overflow-y-auto pb-[calc(2rem+env(safe-area-inset-bottom))] pt-24"
+        >
+          <ul className="my-auto">
+            {[...nav, { href: sectionHref(lang, "upit"), label: t.sendInquiry }].map((item, i) => (
+              <li key={item.href} className="menu-item border-b border-cream/10" style={{ "--i": i } as CSSProperties}>
                 <Link
                   href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="h-display block text-4xl text-cream/95 transition-colors hover:text-gold-soft"
+                  onClick={close}
+                  className="group flex items-baseline gap-4 py-3.5 text-cream/95 transition-colors active:text-gold-soft"
                 >
-                  {item.label}
+                  <span className="w-6 text-[0.65rem] font-semibold tracking-[0.2em] text-gold-soft/80">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="h-display text-[2.1rem] leading-none transition-transform duration-500 ease-[var(--ease-soft)] group-hover:translate-x-2 sm:text-5xl">
+                    {item.label}
+                  </span>
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="mt-12 border-t border-cream/15 pt-8 text-sm text-cream/75">
-            <a href={site.phone.tel} className="block text-lg text-cream">
-              {site.phone.display}
-            </a>
-            <p className="mt-1">
-              {site.location.village}, {site.location.municipality} · {site.location.distance}
-            </p>
+
+          <div className="menu-item mt-10" style={{ "--i": nav.length + 1 } as CSSProperties}>
+            <div className="grid grid-cols-3 gap-2">
+              <a href={site.phone.tel} className="menu-chip">
+                <PhoneIcon className="h-5 w-5 text-gold-soft" />
+                {t.call}
+              </a>
+              <a href={site.phone.viber} className="menu-chip">
+                <ViberIcon className="h-5 w-5 text-gold-soft" />
+                Viber
+              </a>
+              <a href={whatsappLink()} target="_blank" rel="noopener" className="menu-chip">
+                <WhatsAppIcon className="h-5 w-5 text-gold-soft" />
+                WhatsApp
+              </a>
+            </div>
+            <div className="mt-6 flex items-center justify-between gap-4 text-sm text-cream/70">
+              <a href={mapsUrl} target="_blank" rel="noopener" className="flex items-center gap-2">
+                <PinIcon className="h-4 w-4 shrink-0 text-gold-soft" />
+                {site.location.village}, {site.location.municipality}
+              </a>
+              <LangSwitch lang={lang} onNavigate={close} className="text-cream" />
+            </div>
           </div>
         </nav>
       </div>

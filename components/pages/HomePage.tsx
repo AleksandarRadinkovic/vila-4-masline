@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { Gallery } from "@/components/Gallery";
 import { ArrowIcon, CourtIcon, GrillIcon, HouseIcon, PhoneIcon, PinIcon, PoolIcon, SpaIcon } from "@/components/Icons";
 import { InquiryForm } from "@/components/InquiryForm";
@@ -8,25 +9,31 @@ import { PackageCard } from "@/components/PackageCard";
 import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import {
-  about,
-  amenities,
-  amenitiesIntro,
-  galleryIntro,
-  hero,
-  inquiryIntro,
-  locationIntro,
-  occasions,
-  occasionsIntro,
-  packagesIntro,
-} from "@/content/sr/home";
-import { packages, specialServices } from "@/content/sr/packages";
+import { getContent } from "@/lib/content";
+import { type Lang, packageHref, ui } from "@/lib/i18n";
 import { amenityImages, gallery, images, serviceImages } from "@/lib/images";
 import { mapsUrl, site } from "@/lib/site";
 
 const amenityIcons = { spa: SpaIcon, pool: PoolIcon, bbq: GrillIcon, sports: CourtIcon, house: HouseIcon };
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
-export default function HomePage() {
+export function HomePage({ lang }: { lang: Lang }) {
+  const t = ui[lang];
+  const {
+    about,
+    amenities,
+    amenitiesIntro,
+    galleryIntro,
+    hero,
+    inquiryIntro,
+    locationIntro,
+    occasions,
+    occasionsIntro,
+    packagesIntro,
+    packages,
+    specialServices,
+  } = getContent(lang);
+
   return (
     <>
       <Reveal />
@@ -38,31 +45,54 @@ export default function HomePage() {
           preload
           position="62% 60%"
           className="absolute inset-0"
-         
+          imgClassName="hero-zoom"
         />
         <div
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(180deg,rgb(29_43_33/0.55)_0%,rgb(29_43_33/0.1)_35%,rgb(29_43_33/0.35)_60%,rgb(20_28_22/0.9)_100%)]"
         />
         <div className="container-x relative pb-28 pt-32 md:pb-24">
-          <p className="eyebrow text-gold-soft">{hero.eyebrow}</p>
+          <p className="hero-in eyebrow text-gold-soft" style={delay(150)}>
+            {hero.eyebrow}
+          </p>
           <h1 className="h-display mt-5 max-w-4xl text-[2.6rem] sm:text-6xl lg:text-[5.2rem]">
-            Vila 4 Masline <span className="text-gold-soft">&amp;</span> Spa
+            <span className="hero-line">
+              <span style={delay(280)}>Vila 4 Masline</span>
+            </span>{" "}
+            <span className="hero-line">
+              <span style={delay(420)}>
+                <span className="text-gold-soft">&amp;</span> Spa
+              </span>
+            </span>
           </h1>
-          <p className="h-display mt-4 text-2xl text-cream/90 md:text-3xl">{site.tagline}</p>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-cream/80 md:text-lg">{hero.lead}</p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <InquiryLink className="btn btn-gold">{hero.primaryCta}</InquiryLink>
+          <p className="hero-in h-display mt-4 text-2xl text-cream/90 md:text-3xl" style={delay(620)}>
+            {site.tagline}
+          </p>
+          <p className="hero-in mt-5 max-w-xl text-base leading-relaxed text-cream/80 md:text-lg" style={delay(760)}>
+            {hero.lead}
+          </p>
+          <div className="hero-in mt-9 flex flex-wrap gap-3" style={delay(900)}>
+            <InquiryLink lang={lang} className="btn btn-gold btn-shine">
+              {hero.primaryCta}
+            </InquiryLink>
             <a href={site.phone.tel} className="btn btn-ghost-light">
               <PhoneIcon className="h-4 w-4" />
               {hero.secondaryCta}
             </a>
           </div>
         </div>
+        <a
+          href="#o-vili"
+          aria-label={about.eyebrow}
+          className="hero-in absolute bottom-8 right-6 hidden h-14 w-8 justify-center rounded-full border border-cream/40 pt-2 md:flex lg:right-10"
+          style={delay(1200)}
+        >
+          <span className="scroll-dot block h-2 w-1 rounded-full bg-cream" />
+        </a>
       </section>
 
       {/* O VILI */}
-      <section id="o-vili" className="py-24 md:py-36">
+      <section id="o-vili" className="overflow-hidden py-24 md:py-36">
         <div className="container-x grid items-center gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHeading eyebrow={about.eyebrow} title={about.title} />
@@ -74,18 +104,21 @@ export default function HomePage() {
             <dl data-reveal className="mt-10 grid grid-cols-3 gap-4 border-t border-stone pt-8">
               {about.pillars.map((p) => (
                 <div key={p.title}>
-                  <dt className="h-display text-2xl text-pine-800 md:text-3xl">{p.title}</dt>
+                  <dt className="h-display text-[1.35rem] text-pine-800 sm:text-2xl md:text-3xl">{p.title}</dt>
                   <dd className="mt-1 text-sm text-ink-soft">{p.text}</dd>
                 </div>
               ))}
             </dl>
           </div>
           <div className="relative lg:col-span-7 lg:pl-8">
-            <Photo
-              image={images.summerHouse}
-              sizes="(min-width: 1024px) 55vw, 100vw"
-              className="aspect-[4/5] w-full sm:aspect-[5/4]"
-            />
+            <div data-reveal="clip">
+              <Photo
+                image={images.summerHouse}
+                sizes="(min-width: 1024px) 55vw, 100vw"
+                className="aspect-[4/5] w-full sm:aspect-[5/4]"
+                imgClassName="parallax"
+              />
+            </div>
             <div data-reveal className="absolute -bottom-10 -left-2 w-[46%] border-[6px] border-cream shadow-xl sm:-left-6 lg:-left-10">
               <Photo image={images.oliveGarden} sizes="(min-width: 1024px) 25vw, 45vw" className="aspect-[4/5] w-full" />
             </div>
@@ -93,7 +126,7 @@ export default function HomePage() {
         </div>
         <figure data-reveal className="container-x mt-28 text-center md:mt-36">
           <blockquote className="h-display mx-auto max-w-4xl text-3xl text-pine-800 md:text-5xl">
-            „{about.quote}“
+            {lang === "en" ? `“${about.quote}”` : `„${about.quote}“`}
           </blockquote>
         </figure>
       </section>
@@ -110,17 +143,17 @@ export default function HomePage() {
                 <article
                   key={a.key}
                   data-reveal
-                  className={`group flex flex-col bg-cream ${wide ? "md:col-span-3" : "md:col-span-2"}`}
+                  className={`group flex flex-col overflow-hidden bg-cream transition-shadow duration-500 hover:shadow-[0_24px_48px_-24px_rgb(29_43_33/0.35)] ${wide ? "md:col-span-3" : "md:col-span-2"}`}
                 >
                   <Photo
                     image={amenityImages[a.key]}
                     sizes={wide ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 33vw, 100vw"}
                     className={wide ? "aspect-[16/10]" : "aspect-[4/3]"}
-                    imgClassName="transition-transform duration-[1.2s] ease-[var(--ease-soft)] group-hover:scale-[1.04]"
+                    imgClassName="transition-transform duration-[1.2s] ease-[var(--ease-soft)] group-hover:scale-[1.05]"
                   />
                   <div className="flex flex-1 flex-col p-6 md:p-8">
                     <div className="flex items-center gap-3 text-gold">
-                      <Icon className="h-7 w-7" />
+                      <Icon className="h-7 w-7 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" />
                       <span className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-ink-soft">{a.detail}</span>
                     </div>
                     <h3 className="h-display mt-4 text-3xl text-pine-800">{a.title}</h3>
@@ -139,12 +172,12 @@ export default function HomePage() {
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading {...packagesIntro} />
             <p data-reveal className="max-w-xs text-sm leading-relaxed text-ink-soft md:text-right">
-              Cijene i dostupne termine šaljemo na upit, prema paketu, datumu i broju gostiju.
+              {t.pricesOnRequestLong}
             </p>
           </div>
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {packages.map((p) => (
-              <PackageCard key={p.slug} pkg={p} />
+              <PackageCard key={p.slug} pkg={p} lang={lang} />
             ))}
           </div>
         </div>
@@ -156,17 +189,24 @@ export default function HomePage() {
           <SectionHeading eyebrow={specialServices.title} title={specialServices.subtitle} text={specialServices.intro} tone="light" />
           <div className="mt-14 grid gap-12 md:grid-cols-2 md:gap-10">
             {specialServices.items.map((s) => (
-              <article key={s.key} data-reveal>
-                <Photo image={serviceImages[s.key]} sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[3/2]" />
+              <article key={s.key} data-reveal className="group">
+                <div data-reveal="clip">
+                  <Photo
+                    image={serviceImages[s.key]}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="aspect-[3/2]"
+                    imgClassName="transition-transform duration-[1.2s] ease-[var(--ease-soft)] group-hover:scale-[1.04]"
+                  />
+                </div>
                 <p className="eyebrow mt-7 text-gold-soft">{s.label}</p>
                 <h3 className="h-display mt-2 text-3xl md:text-4xl">{s.name}</h3>
-                {s.text.map((t) => (
-                  <p key={t.slice(0, 20)} className="mt-4 leading-relaxed text-cream/75">
-                    {t}
+                {s.text.map((p) => (
+                  <p key={p.slice(0, 20)} className="mt-4 leading-relaxed text-cream/75">
+                    {p}
                   </p>
                 ))}
-                <InquiryLink slug={s.key} className="btn btn-ghost-light mt-7">
-                  Dogovorite uslugu
+                <InquiryLink lang={lang} slug={s.key} className="btn btn-ghost-light mt-7">
+                  {t.arrangeService}
                 </InquiryLink>
               </article>
             ))}
@@ -185,15 +225,15 @@ export default function HomePage() {
             {occasions.map((o, i) => {
               const pkg = packages.find((p) => p.slug === o.packageSlug)!;
               return (
-                <li key={o.title} data-reveal className="border-b border-stone py-8 sm:px-2 lg:px-6 lg:[&:nth-child(3n+1)]:pl-0">
+                <li key={o.title} data-reveal className="group border-b border-stone py-8 sm:px-2 lg:px-6 lg:[&:nth-child(3n+1)]:pl-0">
                   <span className="text-xs font-semibold tracking-[0.2em] text-gold-ink">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="h-display mt-2 text-3xl text-pine-800">{o.title}</h3>
                   <p className="mt-3 leading-relaxed text-ink-soft">{o.text}</p>
                   <Link
-                    href={`/paketi/${pkg.slug}`}
+                    href={packageHref(lang, pkg.slug)}
                     className="mt-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-pine-600"
                   >
-                    {pkg.name} <ArrowIcon className="h-4 w-4" />
+                    {pkg.name} <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </li>
               );
@@ -207,7 +247,7 @@ export default function HomePage() {
         <div className="container-x">
           <SectionHeading {...galleryIntro} />
           <div className="mt-12">
-            <Gallery items={gallery} />
+            <Gallery items={gallery} lang={lang} />
           </div>
         </div>
       </section>
@@ -221,7 +261,7 @@ export default function HomePage() {
               <li className="flex gap-3">
                 <PinIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
                 <span>
-                  {site.location.village}, {site.location.municipality}, {site.location.country}
+                  {site.location.village}, {site.location.municipality}, {lang === "en" ? "Bosnia and Herzegovina" : site.location.country}
                 </span>
               </li>
               <li className="flex gap-3">
@@ -233,13 +273,17 @@ export default function HomePage() {
             </ul>
             <div data-reveal className="mt-10 flex flex-wrap gap-3">
               <a href={mapsUrl} target="_blank" rel="noopener" className="btn btn-primary">
-                Otvori u Google Maps
+                {t.openMaps}
               </a>
-              <InquiryLink className="btn btn-ghost">Pošaljite upit</InquiryLink>
+              <InquiryLink lang={lang} className="btn btn-ghost">
+                {t.sendInquiry}
+              </InquiryLink>
             </div>
-            <Photo image={images.aerialWide} sizes="(min-width: 1024px) 40vw, 100vw" className="mt-14 aspect-[16/9]" />
+            <div data-reveal="clip" className="mt-14">
+              <Photo image={images.aerialWide} sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[16/9]" />
+            </div>
           </div>
-          <MapEmbed title={`Mapa — ${site.name}, ${site.location.village}`} />
+          <MapEmbed title={`${t.mapTitle} — ${site.name}, ${site.location.village}`} loadingText={t.mapLoading} />
         </div>
       </section>
 
@@ -252,11 +296,12 @@ export default function HomePage() {
               <a href={site.phone.tel} className="h-display block text-4xl text-pine-800 hover:text-pine-600">
                 {site.phone.display}
               </a>
-              <p className="text-sm text-ink-soft">Pozovite ili pišite na Viber i WhatsApp.</p>
+              <p className="text-sm text-ink-soft">{t.callOrWrite}</p>
             </div>
           </div>
           <div className="lg:col-span-7" data-reveal>
             <InquiryForm
+              lang={lang}
               packageOptions={packages.map((p) => ({ value: p.slug, label: p.name }))}
               serviceOptions={specialServices.items.map((s) => ({ value: s.key, label: `${s.name} — ${s.label}` }))}
             />

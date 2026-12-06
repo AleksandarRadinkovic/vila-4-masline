@@ -1,11 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { packages } from "@/content/sr/packages";
+import { getContent } from "@/lib/content";
+import { type Lang, packageHref, ui } from "@/lib/i18n";
 import { logo } from "@/lib/images";
 import { mapsUrl, site } from "@/lib/site";
 import { FacebookIcon, InstagramIcon, PhoneIcon, PinIcon, ViberIcon, WhatsAppIcon } from "./Icons";
 
-export function Footer() {
+export function Footer({ lang }: { lang: Lang }) {
+  const t = ui[lang].footer;
+  const { packages } = getContent(lang);
   const socials = [
     { href: site.social.instagram, label: "Instagram", Icon: InstagramIcon },
     { href: site.social.facebook, label: "Facebook", Icon: FacebookIcon },
@@ -25,15 +28,15 @@ export function Footer() {
               className="h-auto w-64"
             />
             <p className="h-display mt-8 max-w-sm text-2xl text-cream/90">{site.tagline}</p>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed">{site.taglineLocal}</p>
+            {lang === "sr" && <p className="mt-4 max-w-sm text-sm leading-relaxed">{site.taglineLocal}</p>}
           </div>
 
           <div className="md:col-span-3">
-            <h2 className="eyebrow text-gold-soft">Paketi</h2>
+            <h2 className="eyebrow text-gold-soft">{t.packages}</h2>
             <ul className="mt-5 space-y-2.5 text-sm">
               {packages.map((p) => (
                 <li key={p.slug}>
-                  <Link href={`/paketi/${p.slug}`} className="link-underline hover:text-cream">
+                  <Link href={packageHref(lang, p.slug)} className="link-underline hover:text-cream">
                     {p.name}
                   </Link>
                 </li>
@@ -42,7 +45,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <h2 className="eyebrow text-gold-soft">Kontakt</h2>
+            <h2 className="eyebrow text-gold-soft">{t.contact}</h2>
             <ul className="mt-5 space-y-4 text-sm">
               <li>
                 <a href={site.phone.tel} className="flex items-center gap-3 text-lg text-cream hover:text-gold-soft">
@@ -67,7 +70,7 @@ export function Footer() {
                   <span>
                     {site.location.village}, {site.location.municipality}
                     <br />
-                    {site.location.distance}
+                    {lang === "en" ? "15 minutes from Banja Luka" : site.location.distance}
                   </span>
                 </a>
               </li>
@@ -86,7 +89,7 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col gap-3 border-t border-cream/10 pt-8 text-xs text-cream/65 md:flex-row md:justify-between">
           <p>© {site.name} · {site.location.village}, {site.location.municipality}</p>
-          <p>{site.bookingLine}</p>
+          <p>{lang === "en" ? "Don't just book a place. Book an experience." : site.bookingLine}</p>
         </div>
       </div>
     </footer>

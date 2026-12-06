@@ -1,0 +1,128 @@
+/**
+ * English home page copy — translated from content/sr/home.ts.
+ * Keep the same structure and keys as the Serbian file.
+ */
+import type { Amenity } from "@/content/sr/home";
+
+export const hero = {
+  eyebrow: "Šušnjari · Laktaši · 15 min from Banja Luka",
+  lead: "A private villa with a pool, jacuzzi and sauna — for getaways, wellness and celebrations to remember.",
+  primaryCta: "Send an enquiry",
+  secondaryCta: "Call us",
+};
+
+export const about = {
+  eyebrow: "The villa",
+  title: "Your private oasis of luxury, calm and unforgettable moments",
+  paragraphs: [
+    "Just a 15-minute drive from Banja Luka, far from the city bustle and everyday obligations, lies a villa that brings together comfort, elegance, privacy and pleasure — a place to rest, unwind, spend time together and celebrate life's special moments.",
+    "From a quiet morning coffee and lazy afternoons by the pool to an evening in the sauna or a gathering over grilled specialities — every part of the day brings a new reason to slow down and enjoy.",
+  ],
+  quote: "True luxury is not just the place you stay in, but the way that place makes you feel.",
+  pillars: [
+    { title: "Privacy", text: "without compromise" },
+    { title: "Pleasure", text: "without hurry" },
+    { title: "Memories", text: "that never expire" },
+  ],
+};
+
+export const amenitiesIntro = {
+  eyebrow: "Amenities",
+  title: "One destination. Endless possibilities.",
+  text: "The comfort of a private residence, the atmosphere of a wellness retreat, days by the pool and the freedom to host your own events your way — all in one place.",
+};
+
+export const amenities: Amenity[] = [
+  {
+    key: "spa",
+    title: "Private spa",
+    detail: "Jacuzzi & sauna",
+    text: "Relaxing evenings in the jacuzzi and the warmth of the sauna after an active day — a wellness experience in an intimate setting, just for you.",
+  },
+  {
+    key: "pool",
+    title: "Swimming pool",
+    detail: "The heart of summer",
+    text: "A sunny afternoon by the pool, a cool drink, good music and the people you love — no rush, and nowhere else you need to be.",
+  },
+  {
+    key: "bbq",
+    title: "BBQ & summer house",
+    detail: "Outdoor dining",
+    text: "For grilling your favourite dishes, family lunches, evening get-togethers and long conversations in a relaxed setting.",
+  },
+  {
+    key: "sports",
+    title: "Sports courts",
+    detail: "Active holidays",
+    text: "Recreation and fun for every generation — while the little ones play, the grown-ups find their moment of peace.",
+  },
+  {
+    key: "house",
+    title: "Holiday house",
+    detail: "4 bedrooms · 3 bathrooms",
+    text: "Four comfortable bedrooms, a living room with a kitchen and three bathrooms — the comfort of a private residence for family and friends.",
+  },
+];
+
+export const occasionsIntro = {
+  eyebrow: "Occasions",
+  title: "Every occasion deserves a special setting",
+  text: "Whether you're planning an intimate gathering, a lively celebration or simply a few days for yourself — you shape the stay around your wishes.",
+};
+
+export const occasions: { title: string; text: string; packageSlug: string }[] = [
+  {
+    title: "Birthdays",
+    text: "A pool, a BBQ and outdoor space for a party that will be remembered for a long time.",
+    packageSlug: "pool-celebration-experience",
+  },
+  {
+    title: "Kids' birthdays",
+    text: "Games and sports for the little ones, shade and calm in the summer house for the adults.",
+    packageSlug: "pool-celebration-experience",
+  },
+  {
+    title: "Anniversaries",
+    text: "A private jacuzzi and sauna, a romantically decorated space and breakfast on request.",
+    packageSlug: "romantic-spa-experience",
+  },
+  {
+    title: "Romantic getaways",
+    text: "Evenings in the jacuzzi and precious time for two, far from the everyday.",
+    packageSlug: "romantic-spa-experience",
+  },
+  {
+    title: "Family gatherings",
+    text: "Four bedrooms, shared meals from the BBQ and a space where everyone finds their own corner.",
+    packageSlug: "private-villa-experience",
+  },
+  {
+    title: "Team building",
+    text: "Sports courts, a pool and time together over good food — out of the office, close to the city.",
+    packageSlug: "pool-celebration-experience",
+  },
+];
+
+export const packagesIntro = {
+  eyebrow: "Packages",
+  title: "Choose the experience that suits you best",
+  text: "From exclusive wellness breaks and romantic weekends to family gatherings and unforgettable celebrations — every stay is tailored to your occasion and the way you like to unwind.",
+};
+
+export const galleryIntro = {
+  eyebrow: "Gallery",
+  title: "Imagine mornings filled with calm",
+};
+
+export const locationIntro = {
+  eyebrow: "Location",
+  title: "Close to the city, far from the crowds",
+  text: "The villa is in Šušnjari, in the municipality of Laktaši — only a 15-minute drive from Banja Luka. Getting here is quick and easy, yet the villa feels a world away from the everyday rush.",
+};
+
+export const inquiryIntro = {
+  eyebrow: "Booking enquiry",
+  title: "Don't just book a place. Book an experience.",
+  text: "Send us an enquiry for your preferred dates and package — we'll get back to you with availability and all the details. If it's quicker, call us or message us on Viber or WhatsApp.",
+};

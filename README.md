@@ -13,13 +13,18 @@ npm run lint
 
 | Putanja | Šta je |
 | --- | --- |
-| `app/page.tsx` | Naslovna (one-page): hero, o vili, sadržaji, paketi, posebne usluge, prilike, galerija, lokacija, upit |
-| `app/paketi/` | `/paketi` i `/paketi/[slug]` (podstranica za svaki paket, generiše se iz podataka) |
+| `app/(sr)/` | Srpske rute: `/`, `/paketi`, `/paketi/[slug]` |
+| `app/en/` | Engleske rute: `/en`, `/en/packages`, `/en/packages/[slug]` |
+| `components/pages/` | Stranice (naslovna, paketi, paket) — ista komponenta za oba jezika, prima `lang` |
+| `lib/i18n.ts` | Rute po jeziku, prekidač SR/EN, hreflang i **svi tekstovi interfejsa** (meni, dugmad, forma) |
+| `lib/content.ts` | Bira `content/sr` ili `content/en` |
+| `app/fonts/` | Self-hostovani fontovi (Gilda Display, Manrope; OFL), podskup latin + latin-ext |
 | `app/actions.ts` | Server action za formu za upit (slanje preko Resend-a) |
 | `app/sitemap.ts`, `app/robots.ts` | `sitemap.xml` i `robots.txt` |
 | `app/icon.png`, `apple-icon.png`, `favicon.ico`, `opengraph-image.jpg` | Favicon set i OG slika (generišu se skriptom, vidi ispod) |
 | `content/sr/packages.ts` | **Paketi i posebne usluge** — sav tekst paketa |
 | `content/sr/home.ts` | Tekstovi naslovne strane |
+| `content/en/` | Engleski prevod (`home.ts`, `packages.ts`) — ista struktura i slug-ovi kao `content/sr/` |
 | `content/source/` | Originalni tekstovi izvučeni iz .docx fajlova (referenca) |
 | `lib/site.ts` | Naziv, telefon, lokacija, društvene mreže, URL sajta |
 | `lib/images.ts` | **Centralno mapiranje slika** + alt tekstovi |
@@ -30,7 +35,7 @@ npm run lint
 
 ## Izmjena sadržaja
 
-- **Paketi**: uredi `content/sr/packages.ts`. Kartice, podstranice, sitemap i padajuća lista u formi ažuriraju se sami. Novi paket dobija i sliku u `packageImages` u `lib/images.ts`.
+- **Paketi**: uredi `content/sr/packages.ts` i isti paket u `content/en/packages.ts` (slug mora biti isti). Kartice, podstranice, sitemap i padajuća lista u formi ažuriraju se sami. Novi paket dobija i sliku u `packageImages` u `lib/images.ts`.
 - **Telefon, Instagram/Facebook, lokacija**: `lib/site.ts`. Prazni linkovi za društvene mreže se ne prikazuju.
 - **Tekstovi naslovne**: `content/sr/home.ts`.
 - **Boje**: blok `@theme` na vrhu `app/globals.css` (paleta je izvučena iz loga).
@@ -69,10 +74,18 @@ Dok varijable nisu postavljene, forma gostu poručuje da upit pošalje preko Wha
 
 Troškovi su minimalni: sve stranice su statičke, slike se ne optimizuju na serveru, a funkcija se pokreće samo kad neko pošalje formu.
 
-## Engleska verzija (kasnije)
+## Engleska verzija
 
-Tekstovi su odvojeni po jeziku u `content/sr/`. Za engleski:
+- Srpski je podrazumijevani jezik (bez prefiksa), engleski je pod `/en` (`/paketi` ↔ `/en/packages`).
+- Prekidač **SR / EN** je u headeru i mobilnom meniju i vodi na istu stranicu na drugom jeziku.
+- Svaka stranica ima `hreflang` (sr-BA, en, x-default), a `sitemap.xml` sadrži oba jezika.
+- Upit sa engleske verzije stiže na isti email, sa oznakom „Upit (EN)" u naslovu.
 
-1. Napravi `content/en/` sa istom strukturom (`packages.ts`, `home.ts`).
-2. Dodaj rute pod `app/en/` (npr. `app/en/page.tsx`, `app/en/packages/[slug]/page.tsx`) koje čitaju iz `content/en`.
-3. Dodaj `alternates.languages` u metadata (`sr` ↔ `en`) i engleske URL-ove u `app/sitemap.ts`.
+## Animacije
+
+- Hero: naslov izranja red po red, fotografija polako zumira; podstranice isto.
+- Pri skrolu: elementi ulaze kaskadno (`data-reveal`), fotografije se otkrivaju odozdo (`data-reveal="clip"`), blagi paralaks.
+- Header se sakriva pri skrolu nadolje i vraća pri skrolu nagore; zlatna linija pokazuje napredak skrola.
+- Mobilni meni se otvara kao krug iz dugmeta, stavke ulaze jedna za drugom.
+- Prelaz između stranica (React `<ViewTransition>`): fotografija paketa "preleti" iz kartice u hero podstranice.
+- Sve je isključeno kad korisnik ima uključeno "smanji pokrete" (prefers-reduced-motion).

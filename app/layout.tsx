@@ -1,23 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Gilda_Display, Manrope } from "next/font/google";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { MobileBar } from "@/components/MobileBar";
+import localFont from "next/font/local";
 import { businessJsonLd, JsonLdScript } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const serif = Gilda_Display({
+/*
+ * Fontovi su self-hostovani (app/fonts, OFL licenca, podskup latin + latin-ext za š đ č ć ž):
+ * brže učitavanje i build bez pristupa Google Fonts-u.
+ */
+const serif = localFont({
+  src: "./fonts/gilda.woff2",
   variable: "--font-serif-display",
-  subsets: ["latin", "latin-ext"],
   weight: "400",
   display: "swap",
+  preload: true,
 });
 
-const sans = Manrope({
+const sans = localFont({
+  src: "./fonts/manrope.woff2",
   variable: "--font-manrope",
-  subsets: ["latin", "latin-ext"],
+  weight: "200 800",
   display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -38,7 +42,7 @@ export const metadata: Metadata = {
     "Vila 4 Masline",
     "Villa Four Olives",
   ],
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: { "sr-BA": "/", en: "/en", "x-default": "/" } },
   openGraph: {
     type: "website",
     locale: site.locale,
@@ -59,18 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang={site.lang} className={`${serif.variable} ${sans.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
-        <a
-          href="#sadrzaj"
-          className="sr-only z-[60] bg-pine-900 px-4 py-2 text-cream focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-        >
-          Preskoči na sadržaj
-        </a>
-        <Header />
-        <main id="sadrzaj" className="flex-1">
-          {children}
-        </main>
-        <Footer />
-        <MobileBar />
+        {children}
         <JsonLdScript data={businessJsonLd()} />
       </body>
     </html>

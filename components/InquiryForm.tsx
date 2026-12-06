@@ -2,13 +2,23 @@
 
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { sendInquiry, type InquiryState } from "@/app/actions";
+import { type Lang, ui } from "@/lib/i18n";
 import { site, whatsappLink } from "@/lib/site";
 import { ViberIcon, WhatsAppIcon } from "./Icons";
 import { INQUIRY_EVENT } from "./InquiryLink";
 
 type Option = { value: string; label: string };
 
-export function InquiryForm({ packageOptions, serviceOptions }: { packageOptions: Option[]; serviceOptions: Option[] }) {
+export function InquiryForm({
+  lang,
+  packageOptions,
+  serviceOptions,
+}: {
+  lang: Lang;
+  packageOptions: Option[];
+  serviceOptions: Option[];
+}) {
+  const t = ui[lang].form;
   const [state, action, pending] = useActionState<InquiryState, FormData>(sendInquiry, { status: "idle" });
   const [pkg, setPkg] = useState("");
   const [minDate, setMinDate] = useState<string>();
@@ -34,10 +44,10 @@ export function InquiryForm({ packageOptions, serviceOptions }: { packageOptions
     const label = allOptions.find((o) => o.value === get("package"))?.label;
     const date = get("date") ? get("date").split("-").reverse().join(".") + "." : "";
     const lines = [
-      `Pozdrav, zanima me rezervacija u vili ${site.name}.`,
-      label && `Paket: ${label}`,
-      date && `Datum: ${date}`,
-      get("guests") && `Broj gostiju: ${get("guests")}`,
+      t.msgHello(lang === "en" ? site.altName : site.name),
+      label && `${t.msgPackage}: ${label}`,
+      date && `${t.msgDate}: ${date}`,
+      get("guests") && `${t.msgGuests}: ${get("guests")}`,
       get("message") && `\n${get("message")}`,
       get("name") && `\n${get("name")}${get("phone") ? `, ${get("phone")}` : ""}`,
     ];
@@ -62,9 +72,9 @@ export function InquiryForm({ packageOptions, serviceOptions }: { packageOptions
   if (state.status === "success") {
     return (
       <div role="status" className="rounded-[2px] bg-cream p-8 ring-1 ring-stone md:p-12">
-        <p className="eyebrow text-gold-ink">Upit je poslat</p>
-        <p className="h-display mt-4 text-3xl text-pine-800 md:text-4xl">Hvala vam!</p>
-        <p className="mt-4 text-ink-soft">{state.message} Ako je hitno, pozovite nas na {site.phone.display}.</p>
+        <p className="eyebrow text-gold-ink">{t.sentEyebrow}</p>
+        <p className="h-display mt-4 text-3xl text-pine-800 md:text-4xl">{t.thanks}</p>
+        <p className="mt-4 text-ink-soft">{state.message} {t.urgent(site.phone.display)}</p>
       </div>
     );
   }
@@ -82,14 +92,14 @@ export function InquiryForm({ packageOptions, serviceOptions }: { packageOptions
       <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
         <div className={fieldWrap}>
           <label htmlFor="f-name" className="label">
-            Ime i prezime *
+            {t.name}
           </label>
           <input id="f-name" name="name" required autoComplete="name" className="field" aria-invalid={!!err.name} />
           {err.name && <span className={errText}>{err.name}</span>}
         </div>
         <div className={fieldWrap}>
           <label htmlFor="f-phone" className="label">
-            Telefon *
+            {t.phone}
           </label>
           <input
             id="f-phone"
@@ -106,25 +116,25 @@ export function InquiryForm({ packageOptions, serviceOptions }: { packageOptions
         </div>
         <div className={fieldWrap}>
           <label htmlFor="f-email" className="label">
-            Email
+            {t.email}
           </label>
           <input id="f-email" name="email" type="email" autoComplete="email" className="field" aria-invalid={!!err.email} />
           {err.email && <span className={errText}>{err.email}</span>}
         </div>
         <div className={fieldWrap}>
           <label htmlFor="f-package" className="label">
-            Paket
+            {t.package}
           </label>
           <select id="f-package" name="package" value={pkg} onChange={(e) => setPkg(e.target.value)} className="field">
-            <option value="">Još nisam odlučio/la</option>
-            <optgroup label="Paketi">
+            <option value="">{t.undecided}</option>
+            <optgroup label={t.packagesGroup}>
               {packageOptions.map((o) => (
                 <option key={o.value} value={o.value}>
                   {o.label}
                 </option>
               ))}
             </optgroup>
-            <optgroup label="Posebne usluge">
+            <optgroup label={t.servicesGroup}>
               {serviceOptions.map((o) => (
                 <option key={o.value} value={o.value}>
                   {o.label}
@@ -135,14 +145,14 @@ export function InquiryForm({ packageOptions, serviceOptions }: { packageOptions
         </div>
         <div className={fieldWrap}>
           <label htmlFor="f-date" className="label">
-            Željeni datum
+            {t.date}
           </label>
           <input id="f-date" name="date" type="date" min={minDate} className="field" aria-invalid={!!err.date} />
           {err.date && <span className={errText}>{err.date}</span>}
         </div>
         <div className={fieldWrap}>
           <label htmlFor="f-guests" className="label">
-            Broj gostiju
+            {t.guests}
           </label>
           <input
             id="f-guests"
@@ -158,13 +168,13 @@ export function InquiryForm({ packageOptions, serviceOptions }: { packageOptions
         </div>
         <div className={`${fieldWrap} sm:col-span-2`}>
           <label htmlFor="f-message" className="label">
-            Poruka
+            {t.message}
           </label>
           <textarea
             id="f-message"
             name="message"
             rows={4}
-            placeholder="Povod, broj noćenja, posebne želje (doručak, organizovano pečenje…)"
+            placeholder={t.messagePlaceholder}
             className="field resize-y"
           />
         </div>
@@ -172,6 +182,7 @@ export function InquiryForm({ packageOptions, serviceOptions }: { packageOptions
         <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
           <label htmlFor="f-company">Firma</label>
           <input id="f-company" name="company" tabIndex={-1} autoComplete="off" />
+          <input type="hidden" name="lang" value={lang} />
         </div>
       </div>
 
@@ -183,9 +194,9 @@ export function InquiryForm({ packageOptions, serviceOptions }: { packageOptions
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
         <button type="submit" disabled={pending} className="btn btn-primary disabled:opacity-60">
-          {pending ? "Šaljem…" : "Pošaljite upit"}
+          {pending ? t.sending : t.submit}
         </button>
-        <span className="text-xs uppercase tracking-[0.16em] text-ink-soft sm:px-2">ili</span>
+        <span className="text-xs uppercase tracking-[0.16em] text-ink-soft sm:px-2">{t.or}</span>
         <a
           href={whatsappLink()}
           onClick={(e) => {
@@ -208,9 +219,7 @@ export function InquiryForm({ packageOptions, serviceOptions }: { packageOptions
         </a>
       </div>
       <p className="mt-4 text-xs text-ink-soft" aria-live="polite">
-        {copied
-          ? "Poruka je kopirana — zalijepite je u Viber razgovor."
-          : "WhatsApp i Viber otvaraju poruku sa podacima iz forme. Cijene i dostupnost šaljemo na upit."}
+        {copied ? t.copied : t.hint}
       </p>
     </form>
   );

@@ -1,15 +1,22 @@
 import type { MetadataRoute } from "next";
 import { packages } from "@/content/sr/packages";
+import { homeHref, packageHref, packagesHref } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
+const abs = (p: string) => `${site.url}${p === "/" ? "" : p}`;
+
+/** Svaka stranica u oba jezika, sa hreflang alternativama. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: site.url, changeFrequency: "monthly", priority: 1 },
-    { url: `${site.url}/paketi`, changeFrequency: "monthly", priority: 0.8 },
-    ...packages.map((p) => ({
-      url: `${site.url}/paketi/${p.slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
+  const pages: { sr: string; en: string; priority: number }[] = [
+    { sr: homeHref("sr"), en: homeHref("en"), priority: 1 },
+    { sr: packagesHref("sr"), en: packagesHref("en"), priority: 0.8 },
+    ...packages.map((p) => ({ sr: packageHref("sr", p.slug), en: packageHref("en", p.slug), priority: 0.7 })),
   ];
+  return pages.flatMap(({ sr, en, priority }) => {
+    const alternates = { languages: { "sr-BA": abs(sr), en: abs(en) } };
+    return [
+      { url: abs(sr), changeFrequency: "monthly" as const, priority, alternates },
+      { url: abs(en), changeFrequency: "monthly" as const, priority: priority * 0.9, alternates },
+    ];
+  });
 }

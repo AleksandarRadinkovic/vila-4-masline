@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { type Lang, ui } from "@/lib/i18n";
 import type { SiteImage } from "@/lib/images";
 import { ChevronIcon, CloseIcon } from "./Icons";
 
@@ -9,7 +10,8 @@ import { ChevronIcon, CloseIcon } from "./Icons";
 const span = (i: number) =>
   ["md:col-span-2 md:row-span-2", "", "", "md:row-span-2", "", "md:col-span-2", "", ""][i % 8];
 
-export function Gallery({ items }: { items: SiteImage[] }) {
+export function Gallery({ items, lang }: { items: SiteImage[]; lang: Lang }) {
+  const t = ui[lang].gallery;
   const [index, setIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const touchX = useRef<number | null>(null);
@@ -42,7 +44,7 @@ export function Gallery({ items }: { items: SiteImage[] }) {
               type="button"
               onClick={() => open(i)}
               className="group relative block h-full w-full overflow-hidden bg-sand"
-              aria-label={`Otvori fotografiju: ${img.alt}`}
+              aria-label={`${t.open}: ${img.alt}`}
             >
               <Image
                 src={img.src}
@@ -61,7 +63,7 @@ export function Gallery({ items }: { items: SiteImage[] }) {
         onClose={() => setIndex(null)}
         onClick={(e) => e.target === e.currentTarget && close()}
         className="m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 backdrop:bg-pine-900/95"
-        aria-label="Galerija"
+        aria-label={t.dialog}
       >
         {current && (
           <div
@@ -82,7 +84,7 @@ export function Gallery({ items }: { items: SiteImage[] }) {
                 alt={current.alt}
                 fill
                 sizes="94vw"
-                className="object-contain"
+                className="gallery-photo object-contain"
               />
             </div>
             <p className="absolute bottom-6 left-0 right-0 px-16 text-center text-sm text-cream/80">
@@ -91,13 +93,13 @@ export function Gallery({ items }: { items: SiteImage[] }) {
                 {index! + 1} / {items.length}
               </span>
             </p>
-            <button type="button" onClick={close} aria-label="Zatvori" className="absolute right-3 top-3 p-3 text-cream">
+            <button type="button" onClick={close} aria-label={t.close} className="absolute right-3 top-3 p-3 text-cream">
               <CloseIcon className="h-7 w-7" />
             </button>
             <button
               type="button"
               onClick={() => go(-1)}
-              aria-label="Prethodna fotografija"
+              aria-label={t.prev}
               className="absolute left-1 top-1/2 -translate-y-1/2 p-3 text-cream md:left-4"
             >
               <ChevronIcon className="h-8 w-8 rotate-180" />
@@ -105,7 +107,7 @@ export function Gallery({ items }: { items: SiteImage[] }) {
             <button
               type="button"
               onClick={() => go(1)}
-              aria-label="Sljedeća fotografija"
+              aria-label={t.next}
               className="absolute right-1 top-1/2 -translate-y-1/2 p-3 text-cream md:right-4"
             >
               <ChevronIcon className="h-8 w-8" />

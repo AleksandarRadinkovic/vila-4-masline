@@ -49,3 +49,5 @@ next-env.d.ts
 
 # izvorni dokumenti klijenta
 *.docx
+
+.vercel

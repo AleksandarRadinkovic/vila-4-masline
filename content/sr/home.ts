@@ -8,6 +8,9 @@ export const hero = {
   lead: "Privatna vila sa bazenom, jacuzzijem i saunom — za odmor, wellness i proslave koje se pamte.",
   primaryCta: "Pošaljite upit",
   secondaryCta: "Pozovite",
+  /** Natpisi fotografija u slideru (redom kao u HomePage) */
+  slides: ["Bazen i vila", "Imanje iz zraka", "SPA zona — jacuzzi i sauna", "Ljetnikovac", "Bazen i ljetnikovac"],
+  slider: { pause: "Zaustavi smjenu fotografija", play: "Pokreni smjenu fotografija", slide: "Fotografija" },
 };
 
 export const about = {

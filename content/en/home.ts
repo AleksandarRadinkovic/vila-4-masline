@@ -9,6 +9,8 @@ export const hero = {
   lead: "A private villa with a pool, jacuzzi and sauna — for getaways, wellness and celebrations to remember.",
   primaryCta: "Send an enquiry",
   secondaryCta: "Call us",
+  slides: ["Pool & villa", "The estate from above", "SPA — jacuzzi & sauna", "Summer house", "Pool & summer house"],
+  slider: { pause: "Pause slideshow", play: "Play slideshow", slide: "Photo" },
 };
 
 export const about = {

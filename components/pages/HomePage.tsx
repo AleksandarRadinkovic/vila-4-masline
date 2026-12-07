@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Gallery } from "@/components/Gallery";
+import { HeroSlider } from "@/components/HeroSlider";
 import { ArrowIcon, CourtIcon, GrillIcon, HouseIcon, PhoneIcon, PinIcon, PoolIcon, SpaIcon } from "@/components/Icons";
 import { InquiryForm } from "@/components/InquiryForm";
 import { InquiryLink } from "@/components/InquiryLink";
@@ -38,20 +39,17 @@ export function HomePage({ lang }: { lang: Lang }) {
     <>
       <Reveal />
       {/* HERO */}
-      <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-pine-900 text-cream">
-        <Photo
-          image={images.hero}
-          sizes="100vw"
-          preload
-          position="62% 60%"
-          className="absolute inset-0"
-          imgClassName="hero-zoom"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgb(29_43_33/0.55)_0%,rgb(29_43_33/0.1)_35%,rgb(29_43_33/0.35)_60%,rgb(20_28_22/0.9)_100%)]"
-        />
-        <div className="container-x relative pb-28 pt-32 md:pb-24">
+      <HeroSlider
+        labels={hero.slider}
+        slides={[
+          { image: images.hero, label: hero.slides[0], position: "62% 60%" },
+          { image: images.aerial, label: hero.slides[1], position: "40% 60%" },
+          { image: images.spa, label: hero.slides[2], position: "72% 50%" },
+          { image: images.summerHouseInterior, label: hero.slides[3], position: "40% 50%" },
+          { image: images.poolSummerHouse, label: hero.slides[4], position: "50% 70%" },
+        ]}
+      >
+        <div className="container-x relative pb-36 pt-32 md:pb-28">
           <p className="hero-in eyebrow text-gold-soft" style={delay(150)}>
             {hero.eyebrow}
           </p>
@@ -81,15 +79,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             </a>
           </div>
         </div>
-        <a
-          href="#o-vili"
-          aria-label={about.eyebrow}
-          className="hero-in absolute bottom-8 right-6 hidden h-14 w-8 justify-center rounded-full border border-cream/40 pt-2 md:flex lg:right-10"
-          style={delay(1200)}
-        >
-          <span className="scroll-dot block h-2 w-1 rounded-full bg-cream" />
-        </a>
-      </section>
+      </HeroSlider>
 
       {/* O VILI */}
       <section id="o-vili" className="overflow-hidden py-24 md:py-36">

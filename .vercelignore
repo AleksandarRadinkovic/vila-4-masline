@@ -1,0 +1,10 @@
+/slike
+/video
+/_to_delete
+/logo/*.pdf
+/logo/*.svg
+/*.docx
+/PROMPT-*.md
+/.next
+/node_modules
+/tsconfig.tsbuildinfo

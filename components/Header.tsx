@@ -39,12 +39,10 @@ function LangSwitch({ lang, className = "", onNavigate }: { lang: Lang; classNam
 export function Header({ lang }: { lang: Lang }) {
   const t = ui[lang];
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const lastY = useRef(0);
 
-  // Pozadina nakon skrola + sakrivanje pri skrolu nadolje, pojavljivanje pri skrolu nagore
+  // Puna pozadina nakon skrola (meni je uvijek vidljiv)
   useEffect(() => {
     let raf = 0;
     const onScroll = () => {
@@ -52,9 +50,6 @@ export function Header({ lang }: { lang: Lang }) {
       raf = requestAnimationFrame(() => {
         const y = window.scrollY;
         setScrolled(y > 40);
-        setHidden(y > 480 && y > lastY.current + 4);
-        if (y < lastY.current - 4 || y <= 480) setHidden(false);
-        lastY.current = y;
         const max = document.documentElement.scrollHeight - window.innerHeight;
         document.documentElement.style.setProperty("--scroll", String(max > 0 ? Math.min(1, y / max) : 0));
       });
@@ -95,18 +90,18 @@ export function Header({ lang }: { lang: Lang }) {
   return (
     <header
       style={{ viewTransitionName: "site-header" }}
-      className={`fixed inset-x-0 top-0 z-50 transition-[color,translate] duration-500 ease-[var(--ease-soft)] ${
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ease-[var(--ease-soft)] ${
         solid ? "text-ink" : "text-cream"
-      } ${hidden && !open ? "-translate-y-full" : ""}`}
+      }`}
     >
-      {/* Pozadina je poseban sloj: backdrop-filter na samom headeru bi "zarobio" fiksni mobilni meni */}
+      {/* Pozadina je poseban sloj koji se samo pretapa (neprovidna, da sadržaj ispod ne prosijava kroz logo) */}
       <span
         aria-hidden
-        className={`absolute inset-0 bg-cream/90 shadow-[0_1px_0_rgb(0_0_0/0.06)] backdrop-blur-md transition-opacity duration-500 ${
+        className={`absolute inset-0 bg-cream shadow-[0_1px_0_rgb(0_0_0/0.06),0_8px_24px_-12px_rgb(29_43_33/0.18)] transition-opacity duration-500 ${
           solid ? "opacity-100" : "opacity-0"
         }`}
       />
-      <div className="container-x relative flex h-16 items-center justify-between gap-6 md:h-20">
+      <div className={`container-x relative flex h-16 items-center justify-between gap-6 transition-[height] duration-500 ease-[var(--ease-soft)] ${solid ? "md:h-[4.25rem]" : "md:h-20"}`}>
         <Link
           href={homeHref(lang)}
           onClick={close}

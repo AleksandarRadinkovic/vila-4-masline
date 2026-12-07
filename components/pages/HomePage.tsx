@@ -10,6 +10,7 @@ import { PackageCard } from "@/components/PackageCard";
 import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { getContent } from "@/lib/content";
 import { type Lang, packageHref, ui } from "@/lib/i18n";
 import { amenityImages, gallery, images, serviceImages } from "@/lib/images";
@@ -73,7 +74,9 @@ export function HomePage({ lang }: { lang: Lang }) {
             <InquiryLink lang={lang} className="btn btn-gold btn-shine">
               {hero.primaryCta}
             </InquiryLink>
-            <a href={site.phone.tel} className="btn btn-ghost-light">
+            <WhatsAppButton lang={lang} variant="ghost-light" />
+            {/* Na mobilnom je poziv već u donjoj traci */}
+            <a href={site.phone.tel} className="btn btn-ghost-light hidden sm:inline-flex">
               <PhoneIcon className="h-4 w-4" />
               {hero.secondaryCta}
             </a>

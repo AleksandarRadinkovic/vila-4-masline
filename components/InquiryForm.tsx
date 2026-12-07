@@ -3,6 +3,7 @@
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { sendInquiry, type InquiryState } from "@/app/actions";
 import { type Lang, ui } from "@/lib/i18n";
+import { track } from "@/lib/analytics";
 import { site, whatsappLink } from "@/lib/site";
 import { ViberIcon, WhatsAppIcon } from "./Icons";
 import { INQUIRY_EVENT } from "./InquiryLink";
@@ -64,6 +65,16 @@ export function InquiryForm({
     }
     window.location.href = site.phone.viber;
   }
+
+  const pkgLabel = allOptions.find((o) => o.value === pkg)?.label;
+
+  // Konverzija: uspješno poslat upit (sa nazivom paketa)
+  const tracked = useRef(false);
+  useEffect(() => {
+    if (state.status !== "success" || tracked.current) return;
+    tracked.current = true;
+    track("generate_lead", { package_name: pkgLabel ?? "(nije izabran)", form_language: lang });
+  }, [state.status, pkgLabel, lang]);
 
   const err = state.fieldErrors ?? {};
   const fieldWrap = "flex flex-col gap-2";
@@ -199,6 +210,7 @@ export function InquiryForm({
         <span className="text-xs uppercase tracking-[0.16em] text-ink-soft sm:px-2">{t.or}</span>
         <a
           href={whatsappLink()}
+          data-package={pkgLabel}
           onClick={(e) => {
             e.preventDefault();
             window.open(whatsappLink(buildMessage()), "_blank", "noopener");
@@ -209,6 +221,7 @@ export function InquiryForm({
         </a>
         <a
           href={site.phone.viber}
+          data-package={pkgLabel}
           onClick={(e) => {
             e.preventDefault();
             viaViber();

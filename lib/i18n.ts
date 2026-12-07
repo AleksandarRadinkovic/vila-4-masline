@@ -64,6 +64,14 @@ export const ui = {
     call: "Pozovi",
     langLabel: "Jezik",
     mobileBar: { call: "Pozovi", viber: "Viber", inquiry: "Upit" },
+    wa: {
+      book: "Rezerviši na WhatsApp",
+      short: "WhatsApp",
+      float: "Rezervišite na WhatsApp",
+      /** Poruka koja se odmah otvara u WhatsApp-u (gost samo dopuni datum i broj gostiju) */
+      msg: (villa: string, pkg?: string) =>
+        `Zdravo! Želio/la bih da rezervišem ${pkg ? `paket „${pkg}“` : "termin"} u vili ${villa}.\n\nDatum: \nBroj gostiju: `,
+    },
     footer: { packages: "Paketi", contact: "Kontakt" },
     home: "Naslovna",
     packages: "Paketi",
@@ -147,6 +155,13 @@ export const ui = {
     call: "Call",
     langLabel: "Language",
     mobileBar: { call: "Call", viber: "Viber", inquiry: "Enquire" },
+    wa: {
+      book: "Book on WhatsApp",
+      short: "WhatsApp",
+      float: "Book on WhatsApp",
+      msg: (villa: string, pkg?: string) =>
+        `Hello! I'd like to book ${pkg ? `the "${pkg}" package` : "a stay"} at ${villa}.\n\nDate: \nGuests: `,
+    },
     footer: { packages: "Packages", contact: "Contact" },
     home: "Home",
     packages: "Packages",

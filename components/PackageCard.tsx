@@ -3,7 +3,8 @@ import { ViewTransition } from "react";
 import type { Package } from "@/content/sr/packages";
 import { type Lang, packageHref, ui } from "@/lib/i18n";
 import { packageImages } from "@/lib/images";
-import { ArrowIcon, CheckIcon, MinusIcon } from "./Icons";
+import { site, whatsappLink } from "@/lib/site";
+import { ArrowIcon, CheckIcon, MinusIcon, WhatsAppIcon } from "./Icons";
 import { InquiryLink } from "./InquiryLink";
 import { Photo } from "./Photo";
 
@@ -64,6 +65,17 @@ export function PackageCard({ pkg, lang }: { pkg: Package; lang: Lang }) {
           <InquiryLink lang={lang} slug={pkg.slug} className="btn btn-primary">
             {t.sendInquiry}
           </InquiryLink>
+          <a
+            href={whatsappLink(t.wa.msg(site.name, pkg.name))}
+            target="_blank"
+            rel="noopener"
+            aria-label={`${t.wa.book}: ${pkg.name}`}
+            data-package={pkg.name}
+            title={t.wa.book}
+            className="btn btn-wa -ml-3 aspect-square min-h-0 w-12 p-0"
+          >
+            <WhatsAppIcon className="h-5 w-5" />
+          </a>
           <Link
             href={href}
             transitionTypes={["nav-forward"]}

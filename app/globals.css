@@ -119,6 +119,14 @@
   .btn-gold:hover {
     background: var(--color-gold-soft);
   }
+  /* WhatsApp: prepoznatljiva zelena, tamni tekst (kontrast ~7:1) */
+  .btn-wa {
+    background: #25d366;
+    color: var(--color-pine-900);
+  }
+  .btn-wa:hover {
+    background: #4be083;
+  }
   .btn-ghost-light {
     border: 1px solid rgb(246 242 234 / 0.55);
     color: var(--color-cream);

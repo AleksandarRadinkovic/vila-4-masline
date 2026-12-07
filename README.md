@@ -76,6 +76,26 @@ Dok varijable nisu postavljene, forma gostu poručuje da upit pošalje preko Wha
 
 Troškovi su minimalni: sve stranice su statičke, slike se ne optimizuju na serveru, a funkcija se pokreće samo kad neko pošalje formu.
 
+## Google Analytics 4 i kolačići
+
+- Measurement ID je u env varijabli `NEXT_PUBLIC_GA_ID` (`G-D79E4SYCZ1`), postavljenoj na Vercelu **samo za Production**. GA se uključuje samo u produkcijskom build-u, pa se preview i lokalni razvoj ne mjere.
+- **Consent Mode v2**: podrazumijevano je sve `denied`. Baner (Prihvatam / Odbijam) se prikazuje pri prvoj posjeti, a `gtag.js` se učitava tek nakon „Prihvatam“. Izbor se pamti u `localStorage` (`v4m-consent`), a link „Kolačići“ u footeru ponovo otvara baner.
+- Kod: `lib/analytics.ts` (saglasnost, `track()`), `components/Analytics.tsx` (baner, učitavanje GA, klik-eventi).
+- Eventi (u GA4 označiti kao **Key events**, *Admin → Events*):
+
+| Event | Kada | Parametri |
+| --- | --- | --- |
+| `phone_click` | klik na broj telefona (`tel:`) | `link_location`, `page_path` |
+| `viber_click` | klik na Viber | `link_location`, `package_name` (ako je izabran), `page_path` |
+| `whatsapp_click` | klik na WhatsApp | `link_location`, `package_name` (ako je izabran), `page_path` |
+| `generate_lead` | uspješno poslat upit iz forme | `package_name`, `form_language` |
+
+`link_location` je mjesto klika: `header`, `mobile_bar`, `footer`, `inquiry_form`, `floating_button` ili id sekcije (npr. `paketi`).
+
+## WhatsApp rezervacija
+
+Dugmad „Rezerviši na WhatsApp“ (hero, kartice paketa, stranica paketa, mobilna traka, plutajuće dugme na desktopu) otvaraju razgovor sa već napisanom porukom i nazivom paketa. Gost dopiše datum i broj gostiju. Tekst poruke je u `lib/i18n.ts` (`wa.msg`).
+
 ## Engleska verzija
 
 - Srpski je podrazumijevani jezik (bez prefiksa), engleski je pod `/en` (`/paketi` ↔ `/en/packages`).

@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@/components/Analytics";
+import { consentDefaultsScript, GA_ENABLED } from "@/lib/analytics";
 import { businessJsonLd, JsonLdScript } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -63,8 +65,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang={site.lang} className={`${serif.variable} ${sans.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
+        {/* Consent Mode v2: sve "denied" dok gost ne prihvati kolačiće (samo u produkciji, kad postoji GA ID) */}
+        {GA_ENABLED && <script dangerouslySetInnerHTML={{ __html: consentDefaultsScript }} />}
         {children}
         <JsonLdScript data={businessJsonLd()} />
+        <Analytics />
       </body>
     </html>
   );

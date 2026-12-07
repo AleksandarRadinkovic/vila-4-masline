@@ -108,14 +108,26 @@ export function Header({ lang }: { lang: Lang }) {
           aria-label={`${site.name} — ${t.homeAria}`}
           className="relative z-10 block h-9 w-[190px] sm:w-[204px] md:h-11 md:w-[249px]"
         >
+          {/* Obje verzije loga se učitaju odmah i samo se pretapaju — zamjena src-a bi na sporoj
+              mreži ostavila prazno mjesto dok se druga slika ne preuzme */}
           <Image
-            src={solid ? logo.horizontal.src : logo.horizontalLight.src}
+            src={logo.horizontalLight.src}
             alt={site.name}
             fill
             unoptimized
             preload
             sizes="250px"
-            className="object-contain object-left"
+            className={`object-contain object-left transition-opacity duration-500 ${solid ? "opacity-0" : "opacity-100"}`}
+          />
+          <Image
+            src={logo.horizontal.src}
+            alt=""
+            aria-hidden
+            fill
+            unoptimized
+            loading="eager"
+            sizes="250px"
+            className={`object-contain object-left transition-opacity duration-500 ${solid ? "opacity-100" : "opacity-0"}`}
           />
         </Link>
 

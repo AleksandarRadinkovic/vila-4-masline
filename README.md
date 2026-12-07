@@ -21,16 +21,18 @@ npm run lint
 | `app/fonts/` | Self-hostovani fontovi (Gilda Display, Manrope; OFL), podskup latin + latin-ext |
 | `app/actions.ts` | Server action za formu za upit (slanje preko Resend-a) |
 | `app/sitemap.ts`, `app/robots.ts` | `sitemap.xml` i `robots.txt` |
-| `app/icon.png`, `apple-icon.png`, `favicon.ico`, `opengraph-image.jpg` | Favicon set i OG slika (generišu se skriptom, vidi ispod) |
+| `app/icon.png`, `apple-icon.png`, `favicon.ico`, `opengraph-image.jpg`, `en/opengraph-image.jpg`, `manifest.ts` | Favicon set, slika za dijeljenje linka (sr/en) i web manifest |
+| `public/og/paketi/` | Slika za dijeljenje linka posebno za svaki paket |
+| `public/icons/` | Ikonice za manifest (192, 512, maskable) |
 | `content/sr/packages.ts` | **Paketi i posebne usluge** — sav tekst paketa |
 | `content/sr/home.ts` | Tekstovi naslovne strane |
 | `content/en/` | Engleski prevod (`home.ts`, `packages.ts`) — ista struktura i slug-ovi kao `content/sr/` |
 | `content/source/` | Originalni tekstovi izvučeni iz .docx fajlova (referenca) |
-| `lib/site.ts` | Naziv, telefon, lokacija, društvene mreže, URL sajta |
+| `lib/site.ts` | Naziv, telefon, lokacija, društvene mreže, adresa sajta (`https://www.vila4masline.com`) |
 | `lib/images.ts` | **Centralno mapiranje slika** + alt tekstovi |
 | `lib/image-loader.ts` | Bira unaprijed napravljenu WebP veličinu (bez Vercel Image Optimization-a) |
 | `scripts/optimize-images.mjs` | Obrada fotografija → `public/images/` |
-| `scripts/brand-assets.mjs` | Favicon set + OG slika iz loga |
+| `scripts/brand-assets.mjs` | Favicon set, ikonice i sve OG slike (logo + fotografije) |
 | `logo/export/` | Logo u PNG-u sa providnom pozadinom (izvučen iz PDF-a): horizontalni, svijetli, amblem, uspravni |
 
 ## Izmjena sadržaja
@@ -50,7 +52,7 @@ Originali su u `slike/` i ne idu u git. Sajt koristi samo obrađene verzije iz `
 
 Slike se ne optimizuju na Vercelu (custom loader), pa nema troška Image Optimization-a; fajlovi se serviraju direktno sa CDN-a.
 
-Logo/favicon/OG: ako se promijeni logo ili hero slika, zamijeni PNG-ove u `logo/export/` i pokreni `npm run brand`.
+Logo/favicon/OG: ako se promijeni logo, hero slika ili slika paketa, zamijeni PNG-ove u `logo/export/` (ili mapiranje u skripti) i pokreni `npm run brand`. Pravi favicon set, ikonice za telefon, sliku za dijeljenje naslovne (sr i en) i posebnu sliku za svaki paket (`public/og/paketi/`). Slike su JPEG ~100 KB, da ih WhatsApp i Viber sigurno prikažu.
 
 ## Forma za upit (email)
 
@@ -61,16 +63,16 @@ Forma šalje email preko [Resend](https://resend.com) API-ja (bez dodatnih npm p
 | `RESEND_API_KEY` | `re_…` |
 | `INQUIRY_TO_EMAIL` | adresa na koju stižu upiti (više adresa odvojiti zarezom) |
 | `INQUIRY_FROM_EMAIL` | `Vila 4 Masline <upit@vas-domen.ba>` (domen mora biti verifikovan u Resend-u) |
-| `NEXT_PUBLIC_SITE_URL` | `https://vas-domen.ba` (za canonical, sitemap, OG; bez toga se koristi Vercel production URL) |
+| `NEXT_PUBLIC_SITE_URL` | nije potrebna — adresa je `https://www.vila4masline.com` (`lib/site.ts`); varijabla je samo za privremenu zamjenu |
 
 Dok varijable nisu postavljene, forma gostu poručuje da upit pošalje preko WhatsApp-a ili Vibera. Ta dugmad su u formi uvijek dostupna: WhatsApp otvara poruku sa podacima iz forme, a za Viber se poruka kopira u clipboard i otvara razgovor.
 
 ## Deploy na Vercel
 
-1. Postavi projekat na GitHub (folderi `slike/`, `video/` i `_to_delete/` su u `.gitignore`).
-2. Na Vercelu: *Add New → Project*, izaberi repo. Framework se prepoznaje sam (Next.js), podešavanja ostaju podrazumijevana.
-3. Dodaj env varijable iz tabele iznad, pa deploy.
-4. Dodaj domen (*Settings → Domains*) i postavi `NEXT_PUBLIC_SITE_URL` na njega.
+- Vercel projekat `vila-4-masline` je povezan sa GitHub repoom; svaki push na `main` pravi production deploy.
+- Domen: `www.vila4masline.com` je primarni, `vila4masline.com` preusmjerava (308) na www.
+- Za slanje upita dodaj env varijable iz tabele iznad (*Settings → Environment Variables*) i ponovo deploy-uj.
+- `.vercelignore` sprečava da se originali (`slike/`, `video/`) šalju pri ručnom deploy-u (`vercel deploy`).
 
 Troškovi su minimalni: sve stranice su statičke, slike se ne optimizuju na serveru, a funkcija se pokreće samo kad neko pošalje formu.
 
@@ -85,7 +87,8 @@ Troškovi su minimalni: sve stranice su statičke, slike se ne optimizuju na ser
 
 - Hero: naslov izranja red po red, fotografija polako zumira; podstranice isto.
 - Pri skrolu: elementi ulaze kaskadno (`data-reveal`), fotografije se otkrivaju odozdo (`data-reveal="clip"`), blagi paralaks.
-- Header se sakriva pri skrolu nadolje i vraća pri skrolu nagore; zlatna linija pokazuje napredak skrola.
+- Hero na naslovnoj je slider (5 fotografija, pretapanje + spori zum, pauza, swipe na mobilnom).
+- Header je providan na vrhu, a pri skrolu dobija punu pozadinu i ostaje vidljiv; zlatna linija pokazuje napredak skrola.
 - Mobilni meni se otvara kao krug iz dugmeta, stavke ulaze jedna za drugom.
 - Prelaz između stranica (React `<ViewTransition>`): fotografija paketa "preleti" iz kartice u hero podstranice.
 - Sve je isključeno kad korisnik ima uključeno "smanji pokrete" (prefers-reduced-motion).

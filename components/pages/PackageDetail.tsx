@@ -32,6 +32,8 @@ export function packageMetadata(lang: Lang, slug: string): Metadata {
       description: pkg.seoDescription,
       url: packageHref(lang, pkg.slug),
       locale: lang === "en" ? "en_GB" : site.locale,
+      // Slika paketa za preview linka (pravi je `npm run brand`, public/og/paketi/)
+      images: [{ url: `/og/paketi/${pkg.slug}.jpg`, width: 1200, height: 630, alt: `${pkg.name} — ${site.name}` }],
     },
   };
 }

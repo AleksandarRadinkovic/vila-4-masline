@@ -5,10 +5,16 @@
 
 const PHONE_E164 = "+38765510369";
 
+/** Primarna adresa sajta (apex vila4masline.com preusmjerava 308 na www). */
+export const PRODUCTION_URL = "https://www.vila4masline.com";
+
+/**
+ * Apsolutna adresa za metadataBase, canonical, sitemap, robots, OG i JSON-LD.
+ * Uvijek produkcijski domen (i na preview deploy-u), da canonical nikad ne pokazuje na *.vercel.app.
+ * NEXT_PUBLIC_SITE_URL može privremeno da je zamijeni (npr. lokalno testiranje).
+ */
 function resolveSiteUrl(): string {
-  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  return "http://localhost:3000";
+  return (process.env.NEXT_PUBLIC_SITE_URL || PRODUCTION_URL).replace(/\/$/, "");
 }
 
 export const site = {

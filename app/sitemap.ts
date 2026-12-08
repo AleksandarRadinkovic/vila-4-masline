@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { packages } from "@/content/sr/packages";
-import { homeHref, packageHref, packagesHref } from "@/lib/i18n";
+import { homeHref, packageHref, packagesHref, privacyHref } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 const abs = (p: string) => `${site.url}${p === "/" ? "" : p}`;
@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { sr: homeHref("sr"), en: homeHref("en"), priority: 1 },
     { sr: packagesHref("sr"), en: packagesHref("en"), priority: 0.8 },
     ...packages.map((p) => ({ sr: packageHref("sr", p.slug), en: packageHref("en", p.slug), priority: 0.7 })),
+    { sr: privacyHref("sr"), en: privacyHref("en"), priority: 0.2 },
   ];
   return pages.flatMap(({ sr, en, priority }) => {
     const alternates = { languages: { "sr-BA": abs(sr), en: abs(en) } };

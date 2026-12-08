@@ -13,9 +13,11 @@ npm run lint
 
 | Putanja | Šta je |
 | --- | --- |
-| `app/(sr)/` | Srpske rute: `/`, `/paketi`, `/paketi/[slug]` |
-| `app/en/` | Engleske rute: `/en`, `/en/packages`, `/en/packages/[slug]` |
-| `components/pages/` | Stranice (naslovna, paketi, paket) — ista komponenta za oba jezika, prima `lang` |
+| `app/(sr)/` | Srpske rute: `/`, `/paketi`, `/paketi/[slug]`, `/privatnost` |
+| `app/en/` | Engleske rute: `/en`, `/en/packages`, `/en/packages/[slug]`, `/en/privacy` |
+| `components/pages/` | Stranice (naslovna, paketi, paket, privatnost) — ista komponenta za oba jezika, prima `lang` |
+| `components/HeroVideo.tsx` | Video u hero sekciji naslovne (vidi „Hero video“) |
+| `public/video/` | Hero video (desktop/mobilni) i posteri — ide u git i na Vercel |
 | `lib/i18n.ts` | Rute po jeziku, prekidač SR/EN, hreflang i **svi tekstovi interfejsa** (meni, dugmad, forma) |
 | `lib/content.ts` | Bira `content/sr` ili `content/en` |
 | `app/fonts/` | Self-hostovani fontovi (Gilda Display, Manrope; OFL), podskup latin + latin-ext |
@@ -26,7 +28,8 @@ npm run lint
 | `public/icons/` | Ikonice za manifest (192, 512, maskable) |
 | `content/sr/packages.ts` | **Paketi i posebne usluge** — sav tekst paketa |
 | `content/sr/home.ts` | Tekstovi naslovne strane |
-| `content/en/` | Engleski prevod (`home.ts`, `packages.ts`) — ista struktura i slug-ovi kao `content/sr/` |
+| `content/sr/privacy.ts` | Politika privatnosti i kolačića (`/privatnost`) |
+| `content/en/` | Engleski prevod (`home.ts`, `packages.ts`, `privacy.ts`) — ista struktura i slug-ovi kao `content/sr/` |
 | `content/source/` | Originalni tekstovi izvučeni iz .docx fajlova (referenca) |
 | `lib/site.ts` | Naziv, telefon, lokacija, društvene mreže, adresa sajta (`https://www.vila4masline.com`) |
 | `lib/images.ts` | **Centralno mapiranje slika** + alt tekstovi |
@@ -40,6 +43,7 @@ npm run lint
 - **Paketi**: uredi `content/sr/packages.ts` i isti paket u `content/en/packages.ts` (slug mora biti isti). Kartice, podstranice, sitemap i padajuća lista u formi ažuriraju se sami. Novi paket dobija i sliku u `packageImages` u `lib/images.ts`.
 - **Telefon, Instagram/Facebook, lokacija**: `lib/site.ts`. Prazni linkovi za društvene mreže se ne prikazuju.
 - **Tekstovi naslovne**: `content/sr/home.ts`.
+- **Politika privatnosti**: `content/sr/privacy.ts` i `content/en/privacy.ts`. Kad se doda novi servis (npr. Meta Pixel), promijeni email ili način čuvanja podataka, ažuriraj tekst i datum `updated`.
 - **Boje**: blok `@theme` na vrhu `app/globals.css` (paleta je izvučena iz loga).
 
 ## Slike
@@ -72,14 +76,15 @@ Dok varijable nisu postavljene, forma gostu poručuje da upit pošalje preko Wha
 - Vercel projekat `vila-4-masline` je povezan sa GitHub repoom; svaki push na `main` pravi production deploy.
 - Domen: `www.vila4masline.com` je primarni, `vila4masline.com` preusmjerava (308) na www.
 - Za slanje upita dodaj env varijable iz tabele iznad (*Settings → Environment Variables*) i ponovo deploy-uj.
-- `.vercelignore` sprečava da se originali (`slike/`, `video/`) šalju pri ručnom deploy-u (`vercel deploy`).
+- `.vercelignore` i `.gitignore` isključuju samo originale u korijenu (`/slike`, `/video`); obrađeni video u `public/video/` ide u git i na Vercel.
 
 Troškovi su minimalni: sve stranice su statičke, slike se ne optimizuju na serveru, a funkcija se pokreće samo kad neko pošalje formu.
 
 ## Google Analytics 4 i kolačići
 
 - Measurement ID je u env varijabli `NEXT_PUBLIC_GA_ID` (`G-D79E4SYCZ1`), postavljenoj na Vercelu **samo za Production**. GA se uključuje samo u produkcijskom build-u, pa se preview i lokalni razvoj ne mjere.
-- **Consent Mode v2**: podrazumijevano je sve `denied`. Baner (Prihvatam / Odbijam) se prikazuje pri prvoj posjeti, a `gtag.js` se učitava tek nakon „Prihvatam“. Izbor se pamti u `localStorage` (`v4m-consent`), a link „Kolačići“ u footeru ponovo otvara baner.
+- **Consent Mode v2**: podrazumijevano je sve `denied`. Baner (Prihvatam / Odbijam) se prikazuje pri prvoj posjeti, a `gtag.js` se učitava tek nakon „Prihvatam“. Izbor se pamti u `localStorage` (`v4m-consent`), a link „Kolačići“ u footeru i dugme na stranici privatnosti ponovo otvaraju baner.
+- Baner, footer i forma za upit vode na **Politiku privatnosti** (`/privatnost`, `/en/privacy`), koja opisuje upite, WhatsApp/Viber, GA4, hosting, Google Maps i tabelu kolačića.
 - Kod: `lib/analytics.ts` (saglasnost, `track()`), `components/Analytics.tsx` (baner, učitavanje GA, klik-eventi).
 - Eventi (u GA4 označiti kao **Key events**, *Admin → Events*):
 
@@ -107,8 +112,41 @@ Dugmad „Rezerviši na WhatsApp“ (hero, kartice paketa, stranica paketa, mobi
 
 - Hero: naslov izranja red po red, fotografija polako zumira; podstranice isto.
 - Pri skrolu: elementi ulaze kaskadno (`data-reveal`), fotografije se otkrivaju odozdo (`data-reveal="clip"`), blagi paralaks.
-- Hero na naslovnoj je slider (5 fotografija, pretapanje + spori zum, pauza, swipe na mobilnom).
+- Hero na naslovnoj je video (vidi „Hero video“), sa dugmetom za pauzu i diskretnim indikatorom za skrol.
 - Header je providan na vrhu, a pri skrolu dobija punu pozadinu i ostaje vidljiv; zlatna linija pokazuje napredak skrola.
 - Mobilni meni se otvara kao krug iz dugmeta, stavke ulaze jedna za drugom.
 - Prelaz između stranica (React `<ViewTransition>`): fotografija paketa "preleti" iz kartice u hero podstranice.
 - Sve je isključeno kad korisnik ima uključeno "smanji pokrete" (prefers-reduced-motion).
+
+## Hero video
+
+Hero naslovne (sr i en) pušta kratak dron snimak u pozadini (`components/HeroVideo.tsx`).
+
+| Fajl | Za | Format |
+| --- | --- | --- |
+| `public/video/hero-desktop.mp4` | desktop, tablet, položen telefon | 1280×720, 12 s, H.264, bez zvuka, faststart, ~1,3 MB |
+| `public/video/hero-mobile.mp4` | telefon uspravno (`(orientation: portrait) and (max-width: 767px)`) | 720×1280, 12 s, ~1,15 MB |
+| `public/video/hero-*-poster.webp` | prvi kadar, prikazuje se odmah | ~50 KB |
+
+Kako radi:
+- **Poster je LCP**: `<picture>` sa uspravnim posterom za telefon i 16:9 za ostalo, `fetchPriority="high"`, u statičkom HTML-u.
+- **Video se dodaje tek poslije `load` događaja** (+300 ms) i pretopi preko postera kad krene. Verzija se bira preko `matchMedia` (ne preko `media` na `<source>`, koji Chrome ignoriše za video do verzije 120).
+- **Bez videa** (samo poster, mp4 se ne preuzima) kad je uključeno `prefers-reduced-motion`, `Save-Data` (`navigator.connection.saveData`) ili je veza 2G / slow-2G.
+- Video se **pauzira** kad hero nije na ekranu (IntersectionObserver) i kad je tab sakriven.
+- Dugme za pauzu dolje desno („Zaustavi video“ / „Pause video“, WCAG 2.2.2).
+
+Isječak je 22,5–34,5 s originala (`video/VILA 4 MASLINE 2.mp4`, uspravni dron snimak; original ne ide u git). Desktop verzija je izrezana na 16:9 tako da se vide kuća i bazen:
+
+```bash
+ffmpeg -ss 22.5 -t 12 -i "video/VILA 4 MASLINE 2.mp4" -an -vf "crop=1080:608:0:800,scale=1280:720:flags=lanczos,fps=25,format=yuv420p" -c:v libx264 -preset veryfast -crf 27 -profile:v high -movflags +faststart public/video/hero-desktop.mp4
+ffmpeg -ss 22.5 -t 12 -i "video/VILA 4 MASLINE 2.mp4" -an -vf "scale=720:1280:flags=lanczos,fps=25,format=yuv420p" -c:v libx264 -preset veryfast -crf 28 -profile:v high -movflags +faststart public/video/hero-mobile.mp4
+```
+
+Novi poster (prvi kadar videa) može se napraviti ovako:
+
+```bash
+ffmpeg -i public/video/hero-desktop.mp4 -frames:v 1 -c:v libwebp -quality 75 public/video/hero-desktop-poster.webp
+ffmpeg -i public/video/hero-mobile.mp4 -frames:v 1 -c:v libwebp -quality 75 public/video/hero-mobile-poster.webp
+```
+
+**Zamjena videa**: napravi nove fajlove istim komandama (promijeni `-ss` za početak, `-t` za dužinu i `crop=širina:visina:x:y` za kadar), zadrži iste nazive i veličinu do ~1,5 MB, pa commit i push. Ako se mijenja i kadar, napravi nove postere, jer prvi kadar videa i poster moraju biti isti (inače „skoči“ pri pretapanju). Alt tekst postera je `hero.videoAlt` u `content/*/home.ts`.

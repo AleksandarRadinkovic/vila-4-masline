@@ -8,9 +8,9 @@ export const hero = {
   lead: "Privatna vila sa bazenom, jacuzzijem i saunom — za odmor, wellness i proslave koje se pamte.",
   primaryCta: "Pošaljite upit",
   secondaryCta: "Pozovite",
-  /** Natpisi fotografija u slideru (redom kao u HomePage) */
-  slides: ["Bazen i vila", "Imanje iz zraka", "SPA zona — jacuzzi i sauna", "Ljetnikovac", "Bazen i ljetnikovac"],
-  slider: { pause: "Zaustavi smjenu fotografija", play: "Pokreni smjenu fotografija", slide: "Fotografija" },
+  /** Opis postera (prvi kadar videa) za čitače ekrana */
+  videoAlt: "Vila 4 Masline iz zraka — kuća, terasa sa ležaljkama i bazen",
+  video: { pause: "Zaustavi video", play: "Pokreni video", scroll: "Pomjerite se na sadržaj" },
 };
 
 export const about = {

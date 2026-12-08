@@ -2,7 +2,8 @@
 
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { sendInquiry, type InquiryState } from "@/app/actions";
-import { type Lang, ui } from "@/lib/i18n";
+import Link from "next/link";
+import { type Lang, privacyHref, ui } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
 import { site, whatsappLink } from "@/lib/site";
 import { ViberIcon, WhatsAppIcon } from "./Icons";
@@ -233,6 +234,12 @@ export function InquiryForm({
       </div>
       <p className="mt-4 text-xs text-ink-soft" aria-live="polite">
         {copied ? t.copied : t.hint}
+      </p>
+      <p className="mt-1 text-xs text-ink-soft">
+        {t.privacy}{" "}
+        <Link href={privacyHref(lang)} className="underline underline-offset-4 hover:text-pine-800">
+          {t.privacyLink}
+        </Link>
       </p>
     </form>
   );

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Gallery } from "@/components/Gallery";
-import { HeroSlider } from "@/components/HeroSlider";
+import { HeroVideo } from "@/components/HeroVideo";
 import { ArrowIcon, CourtIcon, GrillIcon, HouseIcon, PhoneIcon, PinIcon, PoolIcon, SpaIcon } from "@/components/Icons";
 import { InquiryForm } from "@/components/InquiryForm";
 import { InquiryLink } from "@/components/InquiryLink";
@@ -40,16 +40,7 @@ export function HomePage({ lang }: { lang: Lang }) {
     <>
       <Reveal />
       {/* HERO */}
-      <HeroSlider
-        labels={hero.slider}
-        slides={[
-          { image: images.hero, label: hero.slides[0], position: "62% 60%" },
-          { image: images.aerial, label: hero.slides[1], position: "40% 60%" },
-          { image: images.spa, label: hero.slides[2], position: "72% 50%" },
-          { image: images.summerHouseInterior, label: hero.slides[3], position: "40% 50%" },
-          { image: images.poolSummerHouse, label: hero.slides[4], position: "50% 70%" },
-        ]}
-      >
+      <HeroVideo alt={hero.videoAlt} labels={hero.video} scrollTo="o-vili">
         <div className="container-x relative pb-36 pt-32 md:pb-28">
           <p className="hero-in eyebrow text-gold-soft" style={delay(150)}>
             {hero.eyebrow}
@@ -82,7 +73,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             </a>
           </div>
         </div>
-      </HeroSlider>
+      </HeroVideo>
 
       {/* O VILI */}
       <section id="o-vili" className="overflow-hidden py-24 md:py-36">

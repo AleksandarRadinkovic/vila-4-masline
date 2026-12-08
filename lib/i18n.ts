@@ -1,6 +1,6 @@
 /**
  * Dvojezični sajt: srpski (podrazumijevani, bez prefiksa) i engleski (/en).
- * Rute: "/" ↔ "/en", "/paketi" ↔ "/en/packages", "/paketi/[slug]" ↔ "/en/packages/[slug]".
+ * Rute: "/" ↔ "/en", "/paketi" ↔ "/en/packages", "/paketi/[slug]" ↔ "/en/packages/[slug]", "/privatnost" ↔ "/en/privacy".
  * Svi tekstovi interfejsa (dugmad, meni, forma, footer) su u `ui` ispod; sadržaj stranica je u content/<lang>/.
  */
 
@@ -17,6 +17,8 @@ export const homeHref = (lang: Lang) => (lang === "en" ? "/en" : "/");
 export const packagesHref = (lang: Lang) => (lang === "en" ? "/en/packages" : "/paketi");
 /** Pojedinačni paket */
 export const packageHref = (lang: Lang, slug: string) => `${packagesHref(lang)}/${slug}`;
+/** Politika privatnosti i kolačića */
+export const privacyHref = (lang: Lang) => (lang === "en" ? "/en/privacy" : "/privatnost");
 /** Sekcija na početnoj, npr. section(lang, "upit") */
 export const sectionHref = (lang: Lang, id: string) => `${lang === "en" ? "/en" : "/"}#${id}`;
 
@@ -27,10 +29,12 @@ export function switchLangPath(pathname: string, to: Lang): string {
   if (to === "en") {
     if (pathname === "/") return "/en";
     if (pathname.startsWith("/paketi")) return pathname.replace(/^\/paketi/, "/en/packages");
+    if (pathname === "/privatnost") return "/en/privacy";
     return `/en${pathname}`;
   }
   if (pathname === "/en") return "/";
   if (pathname.startsWith("/en/packages")) return pathname.replace(/^\/en\/packages/, "/paketi");
+  if (pathname === "/en/privacy") return "/privatnost";
   return pathname.replace(/^\/en/, "") || "/";
 }
 
@@ -72,7 +76,7 @@ export const ui = {
       msg: (villa: string, pkg?: string) =>
         `Zdravo! Želio/la bih da rezervišem ${pkg ? `paket „${pkg}“` : "termin"} u vili ${villa}.\n\nDatum: \nBroj gostiju: `,
     },
-    footer: { packages: "Paketi", contact: "Kontakt" },
+    footer: { packages: "Paketi", contact: "Kontakt", privacy: "Privatnost", cookies: "Kolačići" },
     home: "Naslovna",
     packages: "Paketi",
     allPackages: "Svi paketi",
@@ -121,6 +125,8 @@ export const ui = {
       or: "ili",
       copied: "Poruka je kopirana — zalijepite je u Viber razgovor.",
       hint: "WhatsApp i Viber otvaraju poruku sa podacima iz forme. Cijene i dostupnost šaljemo na upit.",
+      privacy: "Podatke iz upita koristimo samo da vam odgovorimo.",
+      privacyLink: "Politika privatnosti",
       sentEyebrow: "Upit je poslat",
       thanks: "Hvala vam!",
       urgent: (phone: string) => `Ako je hitno, pozovite nas na ${phone}.`,
@@ -162,7 +168,7 @@ export const ui = {
       msg: (villa: string, pkg?: string) =>
         `Hello! I'd like to book ${pkg ? `the "${pkg}" package` : "a stay"} at ${villa}.\n\nDate: \nGuests: `,
     },
-    footer: { packages: "Packages", contact: "Contact" },
+    footer: { packages: "Packages", contact: "Contact", privacy: "Privacy", cookies: "Cookies" },
     home: "Home",
     packages: "Packages",
     allPackages: "All packages",
@@ -211,6 +217,8 @@ export const ui = {
       or: "or",
       copied: "Message copied — paste it into the Viber chat.",
       hint: "WhatsApp and Viber open a message with the details from the form. Prices and availability on request.",
+      privacy: "We use the details you send only to reply to you.",
+      privacyLink: "Privacy policy",
       sentEyebrow: "Enquiry sent",
       thanks: "Thank you!",
       urgent: (phone: string) => `If it's urgent, call us on ${phone}.`,

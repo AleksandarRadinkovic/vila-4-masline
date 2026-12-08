@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getContent } from "@/lib/content";
-import { type Lang, packageHref, ui } from "@/lib/i18n";
+import { type Lang, packageHref, privacyHref, ui } from "@/lib/i18n";
 import { logo } from "@/lib/images";
 import { mapsUrl, site } from "@/lib/site";
 import { CookieSettingsLink } from "./CookieSettingsLink";
@@ -91,7 +91,11 @@ export function Footer({ lang }: { lang: Lang }) {
         <div className="mt-16 flex flex-col gap-3 border-t border-cream/10 pt-8 text-xs text-cream/65 md:flex-row md:justify-between">
           <p>
             © {site.name} · {site.location.village}, {site.location.municipality}
-            <CookieSettingsLink label={lang === "en" ? "Cookies" : "Kolačići"} />
+            <span className="mx-2 text-cream/30">·</span>
+            <Link href={privacyHref(lang)} className="underline-offset-4 hover:text-cream hover:underline">
+              {t.privacy}
+            </Link>
+            <CookieSettingsLink label={t.cookies} />
           </p>
           <p>{lang === "en" ? "Don't just book a place. Book an experience." : site.bookingLine}</p>
         </div>

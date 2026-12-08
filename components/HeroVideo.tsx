@@ -8,6 +8,9 @@ const MOBILE_MQ = "(orientation: portrait) and (max-width: 767px)";
 
 const VIDEO = { desktop: "/video/hero-desktop.mp4", mobile: "/video/hero-mobile.mp4" };
 
+/** ms poslije `load` prije pokretanja videa */
+const START_DELAY = 2500;
+
 /**
  * Da li uopšte preuzimati video. Bez videa (ostaje samo poster) kad gost traži manje animacija,
  * ima uključenu uštedu podataka ili je na sporoj (2G) vezi.
@@ -46,17 +49,24 @@ export function HeroVideo({
   const [playing, setPlaying] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
 
-  // Video tek kad je stranica učitana (ne takmiči se sa posterom, fontovima i skriptama)
+  // Video tek kad je stranica učitana i interaktivna: poslije `load`, kratke pauze i kad je glavni thread slobodan.
+  // Poster je isti kao prvi kadar, pa gost ne primijeti čekanje, a hidratacija i prvi klikovi ostaju brzi.
   useEffect(() => {
     if (!videoAllowed()) return;
     let t = 0;
+    let idle = 0;
+    const pick = () => setSrc(window.matchMedia(MOBILE_MQ).matches ? VIDEO.mobile : VIDEO.desktop);
     const start = () => {
-      t = window.setTimeout(() => setSrc(window.matchMedia(MOBILE_MQ).matches ? VIDEO.mobile : VIDEO.desktop), 300);
+      t = window.setTimeout(() => {
+        if ("requestIdleCallback" in window) idle = window.requestIdleCallback(pick, { timeout: 2000 });
+        else pick();
+      }, START_DELAY);
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
     return () => {
       window.clearTimeout(t);
+      if (idle) window.cancelIdleCallback(idle);
       window.removeEventListener("load", start);
     };
   }, []);
@@ -150,7 +160,7 @@ export function HeroVideo({
           type="button"
           onClick={toggle}
           aria-label={userPaused ? labels.play : labels.pause}
-          className="absolute bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-pine-900/35 text-cream/85 ring-1 ring-cream/30 backdrop-blur-sm transition-colors hover:bg-pine-900/60 hover:text-cream md:bottom-8 md:right-8"
+          className="absolute bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-pine-900/50 text-cream/85 ring-1 ring-cream/30 transition-colors hover:bg-pine-900/70 hover:text-cream md:bottom-8 md:right-8"
         >
           {userPaused ? (
             <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>

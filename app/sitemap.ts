@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const alternates = { languages: { "sr-BA": abs(sr), en: abs(en) } };
     return [
       { url: abs(sr), changeFrequency: "monthly" as const, priority, alternates },
-      { url: abs(en), changeFrequency: "monthly" as const, priority: priority * 0.9, alternates },
+      { url: abs(en), changeFrequency: "monthly" as const, priority: Math.round(priority * 90) / 100, alternates },
     ];
   });
 }

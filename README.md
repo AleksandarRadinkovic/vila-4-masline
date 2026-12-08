@@ -130,7 +130,7 @@ Hero naslovne (sr i en) pušta kratak dron snimak u pozadini (`components/HeroVi
 
 Kako radi:
 - **Poster je LCP**: `<picture>` sa uspravnim posterom za telefon i 16:9 za ostalo, `fetchPriority="high"`, u statičkom HTML-u.
-- **Video se dodaje 1 s poslije `load` događaja, kad je glavni thread slobodan** (`requestIdleCallback`), pa se pretopi preko postera. Poster je isti kao prvi kadar, pa čekanje nije vidljivo, a hidratacija i prvi klikovi ostaju brzi (Lighthouse TBT). Kašnjenje je `START_DELAY` u komponenti.
+- **Video se dodaje 0,5 s poslije `load` događaja, kad je glavni thread slobodan** (`requestIdleCallback`), pa se pretopi preko postera. Poster je isti kao prvi kadar, pa čekanje nije vidljivo, a hidratacija i prvi klikovi ostaju brzi (Lighthouse TBT). Kašnjenje je `START_DELAY` u komponenti.
 - Preko videa nema `backdrop-filter`-a (blur bi se računao za svaki kadar). Verzija se bira preko `matchMedia` (ne preko `media` na `<source>`, koji Chrome ignoriše za video do verzije 120).
 - **Bez videa** (samo poster, mp4 se ne preuzima) kad je uključeno `prefers-reduced-motion`, `Save-Data` (`navigator.connection.saveData`) ili je veza 2G / slow-2G.
 - Video se **pauzira** kad hero nije na ekranu (IntersectionObserver) i kad je tab sakriven.

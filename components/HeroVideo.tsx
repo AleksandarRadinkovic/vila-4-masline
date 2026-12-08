@@ -9,7 +9,7 @@ const MOBILE_MQ = "(orientation: portrait) and (max-width: 767px)";
 const VIDEO = { desktop: "/video/hero-desktop.mp4", mobile: "/video/hero-mobile.mp4" };
 
 /** ms poslije `load` prije pokretanja videa */
-const START_DELAY = 1000;
+const START_DELAY = 500;
 
 /**
  * Da li uopšte preuzimati video. Bez videa (ostaje samo poster) kad gost traži manje animacija,
@@ -58,7 +58,7 @@ export function HeroVideo({
     const pick = () => setSrc(window.matchMedia(MOBILE_MQ).matches ? VIDEO.mobile : VIDEO.desktop);
     const start = () => {
       t = window.setTimeout(() => {
-        if ("requestIdleCallback" in window) idle = window.requestIdleCallback(pick, { timeout: 500 });
+        if ("requestIdleCallback" in window) idle = window.requestIdleCallback(pick, { timeout: 300 });
         else pick();
       }, START_DELAY);
     };

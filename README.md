@@ -15,23 +15,25 @@ npm run lint
 | --- | --- |
 | `app/(sr)/` | Srpske rute: `/`, `/paketi`, `/paketi/[slug]`, `/cjenovnik`, `/video`, `/privatnost` |
 | `app/en/` | Engleske rute: `/en`, `/en/packages`, `/en/packages/[slug]`, `/en/prices`, `/en/video`, `/en/privacy` |
+| `app/de/` | Njemačke rute: `/de`, `/de/pakete`, `/de/pakete/[slug]`, `/de/preise`, `/de/video`, `/de/datenschutz` |
 | `components/pages/` | Stranice (naslovna, paketi, paket, cjenovnik, video, privatnost) — ista komponenta za oba jezika, prima `lang` |
 | `components/HeroSlider.tsx` | Hero naslovne: fotografije koje se smjenjuju |
 | `components/Rooms.tsx` | Sekcija „Spavaće sobe“ (svaka soba označena, pregled fotografija) |
-| `content/sr/prices.ts` | **Cjenovnik** (sve cijene u KM) — `content/en/prices.ts` je prevod sa istim cijenama |
+| `content/sr/prices.ts` | **Cjenovnik** (sve cijene u KM) — `content/en/prices.ts` i `content/de/prices.ts` su prevodi sa istim cijenama |
 | `public/video/` | Cijeli film o vili za stranicu `/video` (`vila-film.mp4`) i poster — ide u git i na Vercel |
-| `lib/i18n.ts` | Rute po jeziku, prekidač SR/EN, hreflang i **svi tekstovi interfejsa** (meni, dugmad, forma) |
-| `lib/content.ts` | Bira `content/sr` ili `content/en` |
+| `lib/i18n.ts` | Rute po jeziku, prekidač SR/EN/DE, hreflang i **svi tekstovi interfejsa** (meni, dugmad, forma) |
+| `lib/content.ts` | Bira `content/sr`, `content/en` ili `content/de` |
 | `app/fonts/` | Self-hostovani fontovi (Gilda Display, Manrope; OFL), podskup latin + latin-ext |
 | `app/actions.ts` | Server action za formu za upit (slanje preko Resend-a) |
 | `app/sitemap.ts`, `app/robots.ts` | `sitemap.xml` i `robots.txt` |
-| `app/icon.png`, `apple-icon.png`, `favicon.ico`, `opengraph-image.jpg`, `en/opengraph-image.jpg`, `manifest.ts` | Favicon set, slika za dijeljenje linka (sr/en) i web manifest |
+| `app/icon.png`, `apple-icon.png`, `favicon.ico`, `opengraph-image.jpg`, `en/opengraph-image.jpg`, `de/opengraph-image.jpg`, `manifest.ts` | Favicon set, slika za dijeljenje linka (sr/en/de) i web manifest |
 | `public/og/paketi/` | Slika za dijeljenje linka posebno za svaki paket |
 | `public/icons/` | Ikonice za manifest (192, 512, maskable) |
 | `content/sr/packages.ts` | **Paketi i posebne usluge** — sav tekst paketa |
 | `content/sr/home.ts` | Tekstovi naslovne strane |
 | `content/sr/privacy.ts` | Politika privatnosti i kolačića (`/privatnost`) |
-| `content/en/` | Engleski prevod (`home.ts`, `packages.ts`, `privacy.ts`) — ista struktura i slug-ovi kao `content/sr/` |
+| `content/en/` | Engleski prevod (`home.ts`, `packages.ts`, `prices.ts`, `privacy.ts`) — ista struktura i slug-ovi kao `content/sr/` |
+| `content/de/` | Njemački prevod — iste datoteke i ključevi kao `content/en/` |
 | `content/source/` | Originalni tekstovi izvučeni iz .docx fajlova (referenca) |
 | `lib/site.ts` | Naziv, telefon, lokacija, društvene mreže, adresa sajta (`https://www.vila4masline.com`) |
 | `lib/images.ts` | **Centralno mapiranje slika** + alt tekstovi |
@@ -42,12 +44,12 @@ npm run lint
 
 ## Izmjena sadržaja
 
-- **Paketi**: uredi `content/sr/packages.ts` i isti paket u `content/en/packages.ts` (slug mora biti isti). Kartice, podstranice, sitemap i padajuća lista u formi ažuriraju se sami. Novi paket dobija i sliku u `packageImages` u `lib/images.ts`.
+- **Paketi**: uredi `content/sr/packages.ts` i isti paket u `content/en/packages.ts` i `content/de/packages.ts` (slug mora biti isti). Kartice, podstranice, sitemap i padajuća lista u formi ažuriraju se sami. Novi paket dobija i sliku u `packageImages` u `lib/images.ts`.
 - **Telefon, Instagram/Facebook, lokacija**: `lib/site.ts`. Prazni linkovi za društvene mreže se ne prikazuju.
 - **Tekstovi naslovne**: `content/sr/home.ts` (uključujući spavaće sobe `rooms` i opremu `equipment`).
-- **Cjenovnik**: `content/sr/prices.ts` i isti red u `content/en/prices.ts`. Red sa `slug` vodi na stranicu paketa.
+- **Cjenovnik**: `content/sr/prices.ts` i isti red u `content/en/prices.ts` i `content/de/prices.ts`. Red sa `slug` vodi na stranicu paketa.
 - **Fotografije soba**: `roomImages` u `lib/images.ts` (redom soba 1–4, prva slika je glavna).
-- **Politika privatnosti**: `content/sr/privacy.ts` i `content/en/privacy.ts`. Kad se doda novi servis (npr. Meta Pixel), promijeni email ili način čuvanja podataka, ažuriraj tekst i datum `updated`.
+- **Politika privatnosti**: `content/sr/privacy.ts`, `content/en/privacy.ts` i `content/de/privacy.ts`. Kad se doda novi servis (npr. Meta Pixel), promijeni email ili način čuvanja podataka, ažuriraj tekst i datum `updated`.
 - **Boje**: blok `@theme` na vrhu `app/globals.css` (paleta je izvučena iz loga).
 
 ## Slike
@@ -88,7 +90,7 @@ Troškovi su minimalni: sve stranice su statičke, slike se ne optimizuju na ser
 
 - Measurement ID je u env varijabli `NEXT_PUBLIC_GA_ID` (`G-D79E4SYCZ1`), postavljenoj na Vercelu **samo za Production**. GA se uključuje samo u produkcijskom build-u, pa se preview i lokalni razvoj ne mjere.
 - **Consent Mode v2**: podrazumijevano je sve `denied`. Baner (Prihvatam / Odbijam) se prikazuje pri prvoj posjeti, a `gtag.js` se učitava tek nakon „Prihvatam“. Izbor se pamti u `localStorage` (`v4m-consent`), a link „Kolačići“ u footeru i dugme na stranici privatnosti ponovo otvaraju baner.
-- Baner, footer i forma za upit vode na **Politiku privatnosti** (`/privatnost`, `/en/privacy`), koja opisuje upite, WhatsApp/Viber, GA4, hosting, Google Maps i tabelu kolačića.
+- Baner, footer i forma za upit vode na **Politiku privatnosti** (`/privatnost`, `/en/privacy`, `/de/datenschutz`), koja opisuje upite, WhatsApp/Viber, GA4, hosting, Google Maps i tabelu kolačića.
 - Kod: `lib/analytics.ts` (saglasnost, `track()`), `components/Analytics.tsx` (baner, učitavanje GA, klik-eventi).
 - Eventi (u GA4 označiti kao **Key events**, *Admin → Events*):
 
@@ -105,12 +107,24 @@ Troškovi su minimalni: sve stranice su statičke, slike se ne optimizuju na ser
 
 Dugmad „Rezerviši na WhatsApp“ (hero, kartice paketa, stranica paketa, mobilna traka, plutajuće dugme na desktopu) otvaraju razgovor sa već napisanom porukom i nazivom paketa. Gost dopiše datum i broj gostiju. Tekst poruke je u `lib/i18n.ts` (`wa.msg`).
 
-## Engleska verzija
+## Jezici (srpski, engleski, njemački)
 
-- Srpski je podrazumijevani jezik (bez prefiksa), engleski je pod `/en` (`/paketi` ↔ `/en/packages`).
-- Prekidač **SR / EN** je u headeru i mobilnom meniju i vodi na istu stranicu na drugom jeziku.
-- Svaka stranica ima `hreflang` (sr-BA, en, x-default), a `sitemap.xml` sadrži oba jezika.
-- Upit sa engleske verzije stiže na isti email, sa oznakom „Upit (EN)" u naslovu.
+- Srpski je podrazumijevani jezik (bez prefiksa), engleski je pod `/en`, njemački pod `/de`:
+
+| Stranica | sr | en | de |
+| --- | --- | --- | --- |
+| Naslovna | `/` | `/en` | `/de` |
+| Paketi | `/paketi/…` | `/en/packages/…` | `/de/pakete/…` |
+| Cjenovnik | `/cjenovnik` | `/en/prices` | `/de/preise` |
+| Video | `/video` | `/en/video` | `/de/video` |
+| Privatnost | `/privatnost` | `/en/privacy` | `/de/datenschutz` |
+
+- Rute su na jednom mjestu (`segments` u `lib/i18n.ts`); prekidač **SR / EN / DE** u headeru i mobilnom meniju vodi na istu stranicu na drugom jeziku.
+- Svaka stranica ima canonical, `hreflang` (sr-BA, en, de, x-default) i `og:locale` (sr_BA, en_GB, de_DE); `sitemap.xml` sadrži sva tri jezika.
+- Prevodi se šire na: tekstove interfejsa (`ui` u `lib/i18n.ts`), sadržaj (`content/<jezik>/`), opise fotografija (`img(src, [sr, en, de])` u `lib/images.ts`, vide se i kao natpisi u galeriji), baner za kolačiće (`components/Analytics.tsx`), poruke forme (`app/actions.ts`), WhatsApp poruku i sliku za dijeljenje linka.
+- TypeScript javlja ako u nekom jeziku fali tekst — build ne prolazi dok se ne doda.
+- Upit sa engleske ili njemačke verzije stiže na isti email, sa oznakom „Upit (EN)“ / „Upit (DE)“ u naslovu i jezikom sajta u tabeli. Sam email je na srpskom.
+- **Novi jezik**: dodaj ga u `langs`, `prefix`, `segments`, `langMeta` i `ui` (`lib/i18n.ts`), napravi `content/<jezik>/`, rute u `app/<jezik>/`, prevode u `lib/images.ts`, `components/Analytics.tsx` i `app/actions.ts`, pa red u `scripts/brand-assets.mjs` za OG sliku.
 
 ## Animacije
 

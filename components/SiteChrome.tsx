@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Lang } from "@/lib/i18n";
-import { ui } from "@/lib/i18n";
+import { langMeta, ui } from "@/lib/i18n";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { HtmlLang } from "./HtmlLang";
@@ -12,7 +12,7 @@ import { WhatsAppFloat } from "./WhatsAppFloat";
 export function SiteChrome({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
     <>
-      <HtmlLang lang={lang === "en" ? "en" : "sr-Latn"} />
+      <HtmlLang lang={langMeta[lang].html} />
       <a
         href="#sadrzaj"
         className="sr-only z-[60] bg-pine-900 px-4 py-2 text-cream focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
@@ -20,7 +20,7 @@ export function SiteChrome({ lang, children }: { lang: Lang; children: ReactNode
         {ui[lang].skip}
       </a>
       <Header lang={lang} />
-      <main id="sadrzaj" className="flex-1" lang={lang === "en" ? "en" : undefined}>
+      <main id="sadrzaj" className="flex-1" lang={lang === "sr" ? undefined : langMeta[lang].html}>
         {children}
       </main>
       <Footer lang={lang} />

@@ -4,13 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
-import { homeHref, type Lang, langs, navHref, sectionHref, switchLangPath, ui } from "@/lib/i18n";
+import { homeHref, type Lang, langMeta, langs, navHref, sectionHref, switchLangPath, ui } from "@/lib/i18n";
 import { logo } from "@/lib/images";
 import { mapsUrl, site, whatsappLink } from "@/lib/site";
 import { PhoneIcon, PinIcon, ViberIcon, WhatsAppIcon } from "./Icons";
 import { ViberLink } from "./ViberLink";
 
-/** Prekidač jezika: SR / EN — vodi na istu stranicu na drugom jeziku. */
+/** Prekidač jezika: SR / EN / DE — vodi na istu stranicu na drugom jeziku. */
 function LangSwitch({ lang, className = "", onNavigate }: { lang: Lang; className?: string; onNavigate?: () => void }) {
   const pathname = usePathname() || "/";
   return (
@@ -21,8 +21,9 @@ function LangSwitch({ lang, className = "", onNavigate }: { lang: Lang; classNam
           <Link
             key={l}
             href={switchLangPath(pathname, l)}
-            hrefLang={l === "en" ? "en" : "sr"}
-            lang={l === "en" ? "en" : "sr"}
+            hrefLang={langMeta[l].hreflang}
+            lang={langMeta[l].html}
+            title={langMeta[l].name}
             aria-current={active ? "true" : undefined}
             onClick={onNavigate}
             className={`rounded-full px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.16em] transition-colors ${

@@ -46,7 +46,7 @@ export function InquiryForm({
     const label = allOptions.find((o) => o.value === get("package"))?.label;
     const date = get("date") ? get("date").split("-").reverse().join(".") + "." : "";
     const lines = [
-      t.msgHello(lang === "en" ? site.altName : site.name),
+      t.msgHello(ui[lang].villaName),
       label && `${t.msgPackage}: ${label}`,
       date && `${t.msgDate}: ${date}`,
       get("guests") && `${t.msgGuests}: ${get("guests")}`,

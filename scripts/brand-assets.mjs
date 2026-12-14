@@ -9,6 +9,7 @@
  *   public/icons/*.png         192/512 + "maskable" za Android (manifest)
  *   app/opengraph-image.jpg    1200x630, slika kad se link šalje (Viber, WhatsApp, Facebook…)
  *   app/en/opengraph-image.jpg isto, engleski tekst
+ *   app/de/opengraph-image.jpg isto, njemački tekst
  *   public/og/paketi/*.jpg     posebna slika za svaki paket
  *
  * JPEG ~100 KB: WhatsApp ne prikazuje preview ako je slika prevelika (~300 KB+).
@@ -120,6 +121,7 @@ async function homeOg(line) {
 
 await write(path.join(APP, "opengraph-image.jpg"), await homeOg("Šušnjari, Laktaši · 15 min od Banje Luke"));
 await write(path.join(APP, "en", "opengraph-image.jpg"), await homeOg("Šušnjari, Laktaši · 15 min from Banja Luka"));
+await write(path.join(APP, "de", "opengraph-image.jpg"), await homeOg("Šušnjari, Laktaši · 15 Min. von Banja Luka"));
 
 /** Paket: fotografija paketa, logo gore lijevo, broj i naziv paketa dolje lijevo. */
 async function packageOg(p) {
@@ -157,4 +159,4 @@ async function packageOg(p) {
 
 for (const p of PACKAGES) await write(path.join(PUB, "og", "paketi", `${p.slug}.jpg`), await packageOg(p));
 
-console.log("✓ favicon.ico, icon.png, apple-icon.png, public/icons/*, opengraph-image.jpg (sr/en), public/og/paketi/*");
+console.log("✓ favicon.ico, icon.png, apple-icon.png, public/icons/*, opengraph-image.jpg (sr/en/de), public/og/paketi/*");

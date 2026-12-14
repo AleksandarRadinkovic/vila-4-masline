@@ -1,6 +1,6 @@
 import { CookieSettingsLink } from "@/components/CookieSettingsLink";
-import { privacy as en } from "@/content/en/privacy";
-import { type PrivacyBlock, privacy as sr } from "@/content/sr/privacy";
+import type { PrivacyBlock } from "@/content/sr/privacy";
+import { getPrivacy } from "@/lib/content";
 import { homeHref, type Lang, privacyHref, ui } from "@/lib/i18n";
 import { breadcrumbJsonLd, JsonLdScript } from "@/lib/jsonld";
 
@@ -58,7 +58,7 @@ function Block({ block }: { block: PrivacyBlock }) {
 
 export function PrivacyPage({ lang }: { lang: Lang }) {
   const t = ui[lang];
-  const p = lang === "en" ? en : sr;
+  const p = getPrivacy(lang);
   return (
     <>
       <JsonLdScript

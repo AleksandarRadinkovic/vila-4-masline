@@ -14,7 +14,7 @@ import {
   saveConsent,
   track,
 } from "@/lib/analytics";
-import { privacyHref } from "@/lib/i18n";
+import { type Lang, langFromPath, privacyHref } from "@/lib/i18n";
 
 const subscribe = (cb: () => void) => {
   window.addEventListener(CONSENT_EVENT, cb);
@@ -40,7 +40,14 @@ const texts = {
     decline: "Decline",
     more: "More about cookies",
   },
-};
+  de: {
+    title: "Cookies",
+    text: "Wir verwenden Google Analytics, um zu verstehen, wie die Website genutzt wird, und um sie zu verbessern. Die Analyse wird nur mit Ihrer Einwilligung aktiviert.",
+    accept: "Akzeptieren",
+    decline: "Ablehnen",
+    more: "Mehr über Cookies",
+  },
+} satisfies Record<Lang, Record<string, string>>;
 
 /** Gdje je kliknut link (za izvještaje: header, mobilna traka, forma…). */
 function linkLocation(a: Element) {
@@ -57,7 +64,7 @@ export function Analytics() {
   const consent = useSyncExternalStore<Consent | "unknown">(subscribe, readConsent, () => "unknown");
   const [reopened, setReopened] = useState(false);
   const pathname = usePathname() || "/";
-  const lang = pathname.startsWith("/en") ? "en" : "sr";
+  const lang = langFromPath(pathname);
   const t = texts[lang];
 
   // Klikovi na telefon, Viber i WhatsApp (jedan osluškivač za cijeli sajt)

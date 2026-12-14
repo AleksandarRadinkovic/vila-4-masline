@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SiteChrome } from "@/components/SiteChrome";
+import { alternates } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 const title = `${site.altName} — private villa with a pool and spa near Banja Luka`;
@@ -9,7 +10,7 @@ const description =
 export const metadata: Metadata = {
   title: { default: title, template: `%s | ${site.name}` },
   description,
-  alternates: { canonical: "/en", languages: { "sr-BA": "/", en: "/en", "x-default": "/" } },
+  alternates: alternates("home", "en"),
   openGraph: { type: "website", locale: "en_GB", siteName: site.name, url: "/en", title, description },
 };
 

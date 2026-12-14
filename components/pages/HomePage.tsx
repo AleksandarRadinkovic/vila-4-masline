@@ -15,7 +15,7 @@ import { ViberButton } from "@/components/ViberButton";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { getContent } from "@/lib/content";
 import { type Lang, packageHref, pricesHref, ui } from "@/lib/i18n";
-import { amenityImages, equipmentImages, gallery, images, roomImages, serviceImages } from "@/lib/images";
+import { amenityImages, equipmentImages, gallery, images, localized, roomImages, serviceImages } from "@/lib/images";
 import { mapsUrl, site } from "@/lib/site";
 
 const amenityIcons = { spa: SpaIcon, pool: PoolIcon, bbq: GrillIcon, sports: CourtIcon, house: HouseIcon };
@@ -49,11 +49,11 @@ export function HomePage({ lang }: { lang: Lang }) {
       <HeroSlider
         labels={hero.slider}
         slides={[
-          { image: images.hero, label: hero.slides[0], position: "62% 60%" },
-          { image: images.aerial, label: hero.slides[1], position: "40% 60%" },
-          { image: images.spa, label: hero.slides[2], position: "72% 50%" },
-          { image: images.summerHouseInterior, label: hero.slides[3], position: "40% 50%" },
-          { image: images.poolSummerHouse, label: hero.slides[4], position: "50% 70%" },
+          { image: localized(images.hero, lang), label: hero.slides[0], position: "62% 60%" },
+          { image: localized(images.aerial, lang), label: hero.slides[1], position: "40% 60%" },
+          { image: localized(images.spa, lang), label: hero.slides[2], position: "72% 50%" },
+          { image: localized(images.summerHouseInterior, lang), label: hero.slides[3], position: "40% 50%" },
+          { image: localized(images.poolSummerHouse, lang), label: hero.slides[4], position: "50% 70%" },
         ]}
       >
         <div className="container-x relative pb-36 pt-32 md:pb-28">
@@ -112,7 +112,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
           <div className="relative lg:col-span-7 lg:pl-8">
             <div data-reveal="clip">
-              <Photo
+              <Photo lang={lang}
                 image={images.summerHouse}
                 sizes="(min-width: 1024px) 55vw, 100vw"
                 className="aspect-[4/5] w-full sm:aspect-[5/4]"
@@ -120,13 +120,13 @@ export function HomePage({ lang }: { lang: Lang }) {
               />
             </div>
             <div data-reveal className="absolute -bottom-10 -left-2 w-[46%] border-[6px] border-cream shadow-xl sm:-left-6 lg:-left-10">
-              <Photo image={images.oliveGarden} sizes="(min-width: 1024px) 25vw, 45vw" className="aspect-[4/5] w-full" />
+              <Photo lang={lang} image={images.oliveGarden} sizes="(min-width: 1024px) 25vw, 45vw" className="aspect-[4/5] w-full" />
             </div>
           </div>
         </div>
         <figure data-reveal className="container-x mt-28 text-center md:mt-36">
           <blockquote className="h-display mx-auto max-w-4xl text-3xl text-pine-800 md:text-5xl">
-            {lang === "en" ? `“${about.quote}”` : `„${about.quote}“`}
+            {t.quote(about.quote)}
           </blockquote>
         </figure>
       </section>
@@ -145,7 +145,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                   data-reveal
                   className={`group flex flex-col overflow-hidden bg-cream transition-shadow duration-500 hover:shadow-[0_24px_48px_-24px_rgb(29_43_33/0.35)] ${wide ? "md:col-span-3" : "md:col-span-2"}`}
                 >
-                  <Photo
+                  <Photo lang={lang}
                     image={amenityImages[a.key]}
                     sizes={wide ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 33vw, 100vw"}
                     className={wide ? "aspect-[16/10]" : "aspect-[4/3]"}
@@ -171,7 +171,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <div className="container-x">
           <SectionHeading {...roomsIntro} />
           <div className="mt-14">
-            <Rooms rooms={rooms} photos={roomImages} lang={lang} />
+            <Rooms rooms={rooms} photos={roomImages.map((r) => r.map((i) => localized(i, lang)))} lang={lang} />
           </div>
         </div>
       </section>
@@ -183,7 +183,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {equipment.map((g) => (
               <article key={g.key} data-reveal className="flex flex-col overflow-hidden bg-cream">
-                <Photo image={equipmentImages[g.key]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="aspect-[16/10]" />
+                <Photo lang={lang} image={equipmentImages[g.key]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="aspect-[16/10]" />
                 <div className="flex-1 p-6 md:p-7">
                   <h3 className="h-display text-2xl text-pine-800 md:text-3xl">{g.title}</h3>
                   <ul className="mt-4 space-y-2.5 text-ink-soft">
@@ -228,7 +228,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             {specialServices.items.map((s) => (
               <article key={s.key} data-reveal className="group">
                 <div data-reveal="clip">
-                  <Photo
+                  <Photo lang={lang}
                     image={serviceImages[s.key]}
                     sizes="(min-width: 768px) 50vw, 100vw"
                     className="aspect-[3/2]"
@@ -284,7 +284,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <div className="container-x">
           <SectionHeading {...galleryIntro} />
           <div className="mt-12">
-            <Gallery items={gallery} lang={lang} />
+            <Gallery items={gallery.map((i) => localized(i, lang))} lang={lang} />
           </div>
         </div>
       </section>
@@ -298,7 +298,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               <li className="flex gap-3">
                 <PinIcon className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
                 <span>
-                  {site.location.village}, {site.location.municipality}, {lang === "en" ? "Bosnia and Herzegovina" : site.location.country}
+                  {site.location.village}, {site.location.municipality}, {t.place.country}
                 </span>
               </li>
               <li className="flex gap-3">
@@ -317,7 +317,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               </InquiryLink>
             </div>
             <div data-reveal="clip" className="mt-14">
-              <Photo image={images.aerialWide} sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[16/9]" />
+              <Photo lang={lang} image={images.aerialWide} sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[16/9]" />
             </div>
           </div>
           <MapEmbed title={`${t.mapTitle} — ${site.name}, ${site.location.village}`} loadingText={t.mapLoading} />

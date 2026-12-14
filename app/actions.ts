@@ -34,7 +34,22 @@ const msg = {
     failed: "Your enquiry couldn't be sent due to a technical error. Please try again, call us or message us on Viber.",
     ok: "Thank you! Your enquiry has been sent — we'll get back to you soon.",
   },
+  de: {
+    name: "Bitte geben Sie Ihren Namen ein.",
+    phone: "Bitte geben Sie eine Telefonnummer ein.",
+    email: "Diese E-Mail-Adresse ist ungültig.",
+    guests: "Bitte geben Sie eine Zahl ein.",
+    date: "Dieses Datum ist ungültig.",
+    check: "Bitte prüfen Sie die markierten Felder.",
+    notConfigured: "Anfragen per E-Mail sind gerade nicht möglich — bitte schreiben Sie uns auf WhatsApp oder Viber oder rufen Sie uns an.",
+    failed: "Ihre Anfrage konnte wegen eines technischen Fehlers nicht gesendet werden. Bitte versuchen Sie es erneut, rufen Sie uns an oder schreiben Sie uns auf Viber.",
+    ok: "Vielen Dank! Ihre Anfrage wurde gesendet — wir melden uns in Kürze.",
+  },
 };
+
+/** Jezik sa kojeg je stigao upit (za poruke gostu i oznaku u emailu) */
+const formLang = { sr: "srpski", en: "engleski", de: "njemački" } as const;
+type FormLang = keyof typeof formLang;
 
 const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -58,8 +73,9 @@ export async function sendInquiry(_prev: InquiryState, formData: FormData): Prom
   const guests = clean(formData.get("guests"), 4);
   const message = clean(formData.get("message"), 3000);
 
-  const en = clean(formData.get("lang"), 4) === "en";
-  const m = en ? msg.en : msg.sr;
+  const rawLang = clean(formData.get("lang"), 4);
+  const lang: FormLang = rawLang in formLang ? (rawLang as FormLang) : "sr";
+  const m = msg[lang];
 
   const fieldErrors: InquiryState["fieldErrors"] = {};
   if (name.length < 2) fieldErrors.name = m.name;
@@ -91,7 +107,7 @@ export async function sendInquiry(_prev: InquiryState, formData: FormData): Prom
     ["Datum", dateFmt],
     ["Broj gostiju", guests || "—"],
     ["Poruka", message || "—"],
-    ["Jezik sajta", en ? "engleski" : "srpski"],
+    ["Jezik sajta", formLang[lang]],
   ];
 
   const html = `<h2 style="font-family:Georgia,serif;color:#2c4231">Novi upit — ${escapeHtml(site.name)}</h2>
@@ -108,7 +124,7 @@ ${rows.map(([k, v]) => `<tr><td style="color:#4b544d;vertical-align:top"><b>${k}
         from: INQUIRY_FROM_EMAIL || `${site.name} <onboarding@resend.dev>`,
         to: INQUIRY_TO_EMAIL.split(",").map((s) => s.trim()),
         reply_to: email || undefined,
-        subject: `${en ? "Upit (EN)" : "Upit"}: ${pkgName} — ${name}${date ? `, ${dateFmt}` : ""}`,
+        subject: `${lang === "sr" ? "Upit" : `Upit (${lang.toUpperCase()})`}: ${pkgName} — ${name}${date ? `, ${dateFmt}` : ""}`,
         html,
         text,
       }),

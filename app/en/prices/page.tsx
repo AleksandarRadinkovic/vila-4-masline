@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Prices — villa rental, spa and party packages",
   description:
     "Package prices at Villa Four Olives & Spa in KM: Luxury & SPA, Private Villa, Pool & Celebration, weekend stays, Romantic SPA, kids' parties and extra services.",
-  alternates: alternates("/cjenovnik", "/en/prices", "en"),
+  alternates: alternates("prices", "en"),
 };
 
 export default function Page() {

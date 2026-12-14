@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Paketi — najam vile, vikend odmor, proslave i SPA",
   description:
     "Šest paketa Vile 4 Masline & Spa: Luxury & Spa, Private Villa, Pool & Celebration, Weekend Escape, Day Retreat i Romantic Spa — 15 min od Banje Luke.",
-  alternates: alternates("/paketi", "/en/packages", "sr"),
+  alternates: alternates("packages", "sr"),
 };
 
 export default function Page() {

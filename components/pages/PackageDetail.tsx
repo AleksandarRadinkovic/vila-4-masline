@@ -11,7 +11,7 @@ import { PackageCard } from "@/components/PackageCard";
 import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
 import { getContent } from "@/lib/content";
-import { alternates, homeHref, type Lang, packageHref, packagesHref, ui } from "@/lib/i18n";
+import { alternates, homeHref, type Lang, langMeta, packageHref, packagesHref, ui } from "@/lib/i18n";
 import { packageImages } from "@/lib/images";
 import { breadcrumbJsonLd, JsonLdScript } from "@/lib/jsonld";
 import { site } from "@/lib/site";
@@ -28,12 +28,12 @@ export function packageMetadata(lang: Lang, slug: string): Metadata {
   return {
     title: pkg.seoTitle,
     description: pkg.seoDescription,
-    alternates: alternates(packageHref("sr", pkg.slug), packageHref("en", pkg.slug), lang),
+    alternates: alternates("packages", lang, pkg.slug),
     openGraph: {
       title: `${pkg.name} | ${site.name}`,
       description: pkg.seoDescription,
       url: packageHref(lang, pkg.slug),
-      locale: lang === "en" ? "en_GB" : site.locale,
+      locale: langMeta[lang].ogLocale,
       // Slika paketa za preview linka (pravi je `npm run brand`, public/og/paketi/)
       images: [{ url: `/og/paketi/${pkg.slug}.jpg`, width: 1200, height: 630, alt: `${pkg.name} — ${site.name}` }],
     },
@@ -63,7 +63,7 @@ export function PackageDetail({ lang, slug }: { lang: Lang; slug: string }) {
       <section className="relative flex min-h-[72svh] items-end overflow-hidden bg-pine-900 text-cream">
         <ViewTransition name={`pkg-${pkg.slug}`} share="morph" default="none">
           <div className="absolute inset-0">
-            <Photo image={image} sizes="100vw" preload className="absolute inset-0" imgClassName="hero-zoom" />
+            <Photo lang={lang} image={image} sizes="100vw" preload className="absolute inset-0" imgClassName="hero-zoom" />
           </div>
         </ViewTransition>
         <div

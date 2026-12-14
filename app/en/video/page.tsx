@@ -6,7 +6,7 @@ import { alternates } from "@/lib/i18n";
 export const metadata: Metadata = {
   title: "Video — Villa Four Olives from above",
   description: "Watch the Villa Four Olives & Spa video: the house, pool, summer house, SPA zone and sports courts, 15 minutes from Banja Luka.",
-  alternates: alternates("/video", "/en/video", "en"),
+  alternates: alternates("video", "en"),
 };
 
 export default function Page() {

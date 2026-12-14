@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Privacy and cookie policy",
   description:
     "How Villa Four Olives & Spa uses enquiry, message and visit-statistics data, which cookies the site uses and how to change your consent.",
-  alternates: alternates("/privatnost", "/en/privacy", "en"),
+  alternates: alternates("privacy", "en"),
 };
 
 export default function Page() {

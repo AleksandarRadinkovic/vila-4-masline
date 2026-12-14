@@ -30,7 +30,7 @@ export function Footer({ lang }: { lang: Lang }) {
               className="h-auto w-64"
             />
             <p className="h-display mt-8 max-w-sm text-2xl text-cream/90">{site.tagline}</p>
-            {lang === "sr" && <p className="mt-4 max-w-sm text-sm leading-relaxed">{site.taglineLocal}</p>}
+            {ui[lang].taglineLocal && <p className="mt-4 max-w-sm text-sm leading-relaxed">{ui[lang].taglineLocal}</p>}
           </div>
 
           <div className="md:col-span-3">
@@ -72,7 +72,7 @@ export function Footer({ lang }: { lang: Lang }) {
                   <span>
                     {site.location.village}, {site.location.municipality}
                     <br />
-                    {lang === "en" ? "15 minutes from Banja Luka" : site.location.distance}
+                    {ui[lang].place.distance}
                   </span>
                 </a>
               </li>
@@ -98,7 +98,7 @@ export function Footer({ lang }: { lang: Lang }) {
             </Link>
             <CookieSettingsLink label={t.cookies} />
           </p>
-          <p>{lang === "en" ? "Don't just book a place. Book an experience." : site.bookingLine}</p>
+          <p>{ui[lang].bookingLine}</p>
         </div>
       </div>
     </footer>

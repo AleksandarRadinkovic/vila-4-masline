@@ -14,6 +14,9 @@ export default function NotFound() {
           <p lang="en" className="mt-2 max-w-lg text-sm text-cream/55">
             This page doesn&apos;t exist — the link may be out of date.
           </p>
+          <p lang="de" className="mt-1 max-w-lg text-sm text-cream/55">
+            Diese Seite gibt es nicht — der Link ist vielleicht veraltet.
+          </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/" className="btn btn-gold">
               Naslovna
@@ -21,8 +24,11 @@ export default function NotFound() {
             <Link href="/paketi" className="btn btn-ghost-light">
               Paketi
             </Link>
-            <Link href="/en" className="btn btn-ghost-light">
+            <Link href="/en" hrefLang="en" className="btn btn-ghost-light">
               English
+            </Link>
+            <Link href="/de" hrefLang="de" className="btn btn-ghost-light">
+              Deutsch
             </Link>
           </div>
         </div>

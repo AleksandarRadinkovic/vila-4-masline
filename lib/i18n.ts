@@ -1,64 +1,94 @@
 /**
- * Dvojezični sajt: srpski (podrazumijevani, bez prefiksa) i engleski (/en).
- * Rute: "/" ↔ "/en", "/paketi" ↔ "/en/packages", "/paketi/[slug]" ↔ "/en/packages/[slug]", "/cjenovnik" ↔ "/en/prices",
- * "/video" ↔ "/en/video", "/privatnost" ↔ "/en/privacy".
+ * Trojezični sajt: srpski (podrazumijevani, bez prefiksa), engleski (/en) i njemački (/de).
+ * Rute (sr ↔ en ↔ de):
+ *   "/"            ↔ "/en"          ↔ "/de"
+ *   "/paketi/…"    ↔ "/en/packages/…" ↔ "/de/pakete/…"
+ *   "/cjenovnik"   ↔ "/en/prices"   ↔ "/de/preise"
+ *   "/video"       ↔ "/en/video"    ↔ "/de/video"
+ *   "/privatnost"  ↔ "/en/privacy"  ↔ "/de/datenschutz"
  * Svi tekstovi interfejsa (dugmad, meni, forma, footer) su u `ui` ispod; sadržaj stranica je u content/<lang>/.
+ * Novi jezik: dodaj ga u `langs`, `prefix`, `segments`, `langMeta`, `ui` i content/<lang>/ — TypeScript javlja šta fali.
  */
 
-export type Lang = "sr" | "en";
-export const langs: Lang[] = ["sr", "en"];
+export type Lang = "sr" | "en" | "de";
+export const langs: Lang[] = ["sr", "en", "de"];
+
+/** Oznake jezika: <html lang>, hreflang, og:locale, naziv u prekidaču */
+export const langMeta = {
+  sr: { html: "sr-Latn", hreflang: "sr-BA", ogLocale: "sr_BA", name: "Srpski" },
+  en: { html: "en", hreflang: "en", ogLocale: "en_GB", name: "English" },
+  de: { html: "de", hreflang: "de", ogLocale: "de_DE", name: "Deutsch" },
+} as const satisfies Record<Lang, { html: string; hreflang: string; ogLocale: string; name: string }>;
+
+const prefix: Record<Lang, string> = { sr: "", en: "/en", de: "/de" };
+
+/** Prvi dio putanje svake stranice, po jeziku */
+const segments = {
+  packages: { sr: "paketi", en: "packages", de: "pakete" },
+  prices: { sr: "cjenovnik", en: "prices", de: "preise" },
+  video: { sr: "video", en: "video", de: "video" },
+  privacy: { sr: "privatnost", en: "privacy", de: "datenschutz" },
+} as const satisfies Record<string, Record<Lang, string>>;
+
+export type PageKey = "home" | keyof typeof segments;
 
 export function langFromPath(pathname: string | null | undefined): Lang {
-  return pathname === "/en" || pathname?.startsWith("/en/") ? "en" : "sr";
+  for (const l of langs) {
+    if (l !== "sr" && (pathname === prefix[l] || pathname?.startsWith(`${prefix[l]}/`))) return l;
+  }
+  return "sr";
+}
+
+/** Putanja stranice na datom jeziku (`slug` za pojedinačni paket) */
+export function pageHref(lang: Lang, page: PageKey, slug?: string): string {
+  if (page === "home") return prefix[lang] || "/";
+  return `${prefix[lang]}/${segments[page][lang]}${slug ? `/${slug}` : ""}`;
 }
 
 /** Početna stranica jezika */
-export const homeHref = (lang: Lang) => (lang === "en" ? "/en" : "/");
+export const homeHref = (lang: Lang) => pageHref(lang, "home");
 /** Lista paketa */
-export const packagesHref = (lang: Lang) => (lang === "en" ? "/en/packages" : "/paketi");
+export const packagesHref = (lang: Lang) => pageHref(lang, "packages");
 /** Pojedinačni paket */
-export const packageHref = (lang: Lang, slug: string) => `${packagesHref(lang)}/${slug}`;
+export const packageHref = (lang: Lang, slug: string) => pageHref(lang, "packages", slug);
 /** Politika privatnosti i kolačića */
-export const privacyHref = (lang: Lang) => (lang === "en" ? "/en/privacy" : "/privatnost");
+export const privacyHref = (lang: Lang) => pageHref(lang, "privacy");
 /** Cjenovnik */
-export const pricesHref = (lang: Lang) => (lang === "en" ? "/en/prices" : "/cjenovnik");
+export const pricesHref = (lang: Lang) => pageHref(lang, "prices");
 /** Video stranica (cijeli film o vili) */
-export const videoHref = (lang: Lang) => (lang === "en" ? "/en/video" : "/video");
+export const videoHref = (lang: Lang) => pageHref(lang, "video");
 /** Sekcija na početnoj, npr. section(lang, "upit") */
-export const sectionHref = (lang: Lang, id: string) => `${lang === "en" ? "/en" : "/"}#${id}`;
+export const sectionHref = (lang: Lang, id: string) => `${prefix[lang] || "/"}#${id}`;
 
 /** Link stavke glavnog menija: sekcija naslovne (`id`) ili posebna stranica (`page`) */
 export function navHref(lang: Lang, item: { readonly id: string } | { readonly page: "prices" | "video" }) {
-  if ("page" in item) return item.page === "prices" ? pricesHref(lang) : videoHref(lang);
+  if ("page" in item) return pageHref(lang, item.page);
   return sectionHref(lang, item.id);
 }
 
-/** Ista stranica na drugom jeziku (za prekidač SR / EN) */
+/** Ista stranica na drugom jeziku (za prekidač SR / EN / DE) */
 export function switchLangPath(pathname: string, to: Lang): string {
+  if (pathname.startsWith("/_")) return homeHref(to); // interne rute (npr. /_not-found)
   const from = langFromPath(pathname);
   if (from === to) return pathname;
-  if (to === "en") {
-    if (pathname === "/") return "/en";
-    if (pathname.startsWith("/paketi")) return pathname.replace(/^\/paketi/, "/en/packages");
-    if (pathname === "/privatnost") return "/en/privacy";
-    if (pathname === "/cjenovnik") return "/en/prices";
-    return `/en${pathname}`;
-  }
-  if (pathname === "/en") return "/";
-  if (pathname.startsWith("/en/packages")) return pathname.replace(/^\/en\/packages/, "/paketi");
-  if (pathname === "/en/privacy") return "/privatnost";
-  if (pathname === "/en/prices") return "/cjenovnik";
-  return pathname.replace(/^\/en/, "") || "/";
+  const rest = from === "sr" ? pathname : pathname.slice(prefix[from].length);
+  const [first, ...more] = rest.split("/").filter(Boolean);
+  if (!first) return homeHref(to);
+  const page = (Object.keys(segments) as (keyof typeof segments)[]).find((k) => segments[k][from] === first);
+  if (!page) return homeHref(to);
+  return pageHref(to, page, more.join("/") || undefined);
 }
 
-/** hreflang za metadata (alternates.languages) */
-export function alternates(srPath: string, enPath: string, lang: Lang) {
+/** canonical + hreflang za metadata (alternates) */
+export function alternates(page: PageKey, lang: Lang, slug?: string) {
   return {
-    canonical: lang === "en" ? enPath : srPath,
-    languages: { "sr-BA": srPath, en: enPath, "x-default": srPath },
+    canonical: pageHref(lang, page, slug),
+    languages: {
+      ...Object.fromEntries(langs.map((l) => [langMeta[l].hreflang, pageHref(l, page, slug)])),
+      "x-default": pageHref("sr", page, slug),
+    },
   };
 }
-
 export const ui = {
   sr: {
     skip: "Preskoči na sadržaj",
@@ -82,6 +112,12 @@ export const ui = {
     closeMenu: "Zatvori meni",
     call: "Pozovi",
     langLabel: "Jezik",
+    /** Kratki tekstovi o mjestu i brendu (footer, lokacija, citat) */
+    place: { distance: "15 minuta vožnje od Banje Luke", country: "Bosna i Hercegovina" },
+    villaName: "Vila 4 Masline & Spa",
+    taglineLocal: "Privatnost bez kompromisa. Uživanje bez žurbe. Uspomene bez roka trajanja.",
+    bookingLine: "Ne rezervišite samo prostor. Rezervišite doživljaj.",
+    quote: (s: string) => `„${s}“`,
     mobileBar: { call: "Pozovi", viber: "Viber", inquiry: "Upit" },
     wa: {
       book: "Rezerviši na WhatsApp",
@@ -195,6 +231,11 @@ export const ui = {
     closeMenu: "Close menu",
     call: "Call",
     langLabel: "Language",
+    place: { distance: "15 minutes from Banja Luka", country: "Bosnia and Herzegovina" },
+    villaName: "Villa Four Olives & Spa",
+    taglineLocal: "",
+    bookingLine: "Don't just book a place. Book an experience.",
+    quote: (s: string) => `“${s}”`,
     mobileBar: { call: "Call", viber: "Viber", inquiry: "Enquire" },
     wa: {
       book: "Book on WhatsApp",
@@ -283,6 +324,122 @@ export const ui = {
     notFound: {
       title: "This page doesn't exist",
       text: "The link may be out of date. Go back to the home page or browse our packages.",
+    },
+  },
+  de: {
+    skip: "Zum Inhalt springen",
+    homeAria: "Startseite",
+    nav: [
+      { id: "o-vili", label: "Die Villa" },
+      { id: "sobe", label: "Zimmer" },
+      { id: "paketi", label: "Pakete" },
+      { page: "prices", label: "Preise" },
+      { id: "galerija", label: "Galerie" },
+      { page: "video", label: "Video" },
+      { id: "lokacija", label: "Lage" },
+    ],
+    navMain: "Hauptnavigation",
+    navMobile: "Mobile Navigation",
+    inquiry: "Anfrage",
+    sendInquiry: "Anfrage senden",
+    sendInquiryPackage: "Anfrage für dieses Paket",
+    openMenu: "Menü öffnen",
+    closeMenu: "Menü schließen",
+    call: "Anrufen",
+    langLabel: "Sprache",
+    place: { distance: "15 Minuten von Banja Luka", country: "Bosnien und Herzegowina" },
+    villaName: "Vila 4 Masline & Spa",
+    taglineLocal: "Privatsphäre ohne Kompromisse. Genuss ohne Eile. Erinnerungen ohne Ablaufdatum.",
+    bookingLine: "Buchen Sie nicht nur einen Ort. Buchen Sie ein Erlebnis.",
+    quote: (s: string) => `„${s}“`,
+    mobileBar: { call: "Anrufen", viber: "Viber", inquiry: "Anfrage" },
+    wa: {
+      book: "Per WhatsApp buchen",
+      short: "WhatsApp",
+      float: "Per WhatsApp buchen",
+      msg: (villa: string, pkg?: string) =>
+        `Hallo! Ich möchte ${pkg ? `das Paket „${pkg}“` : "einen Aufenthalt"} in der ${villa} buchen.\n\nDatum: \nAnzahl der Gäste: `,
+    },
+    viber: {
+      book: "Schreiben Sie uns auf Viber",
+      short: "Viber",
+      float: "Schreiben Sie uns auf Viber",
+      copied: "Nachricht kopiert — fügen Sie sie in den Viber-Chat ein.",
+      notOpened: (phone: string) => `Viber hat sich nicht geöffnet? Fügen Sie ${phone} in Viber hinzu und schreiben Sie uns.`,
+    },
+    footer: { packages: "Pakete", contact: "Kontakt", privacy: "Datenschutz", cookies: "Cookies" },
+    home: "Startseite",
+    packages: "Pakete",
+    allPackages: "Alle Pakete",
+    otherPackages: "Weitere Pakete",
+    details: "Details",
+    aboutPackage: "zum Paket",
+    included: "Inklusive",
+    mayInclude: "Kann auf Wunsch enthalten",
+    notIncludedShort: "nicht inklusive",
+    packageIncludes: "Das Paket umfasst",
+    packageMayInclude: "Das Paket kann umfassen",
+    flexibleNote: "Den Inhalt des Pakets stimmen wir auf Ihre Wünsche ab.",
+    notIncluded: "Nicht inklusive",
+    pricesOnRequest: "Preise und freie Termine auf Anfrage.",
+    pricesOnRequestLong: "Preise und freie Termine senden wir Ihnen auf Anfrage — je nach Paket, Datum und Anzahl der Gäste.",
+    pricesLead: "Die Preise hängen vom Paket, vom Wochentag und von der Saison ab. Freie Termine auf Anfrage.",
+    seePrices: "Zur Preisliste",
+    prices: "Preise",
+    video: {
+      title: "Vila 4 Masline von oben",
+      eyebrow: "Video",
+      lead: "Sehen Sie das ganze Anwesen — Haus, Pool, Sommerhaus, SPA-Bereich und Sportplätze.",
+      label: "Video: Vila 4 Masline & Spa von oben",
+      fallback: "Ihr Browser kann dieses Video nicht abspielen.",
+      download: "Video öffnen",
+    },
+    arrangeService: "Service vereinbaren",
+    openMaps: "In Google Maps öffnen",
+    callOrWrite: "Rufen Sie uns an oder schreiben Sie uns auf Viber und WhatsApp.",
+    breadcrumb: "Brotkrümelnavigation",
+    allPackagesSr: "Alle Pakete",
+    packagesHeroTitle: "Exklusive Pakete für Erholung, Genuss und besondere Momente",
+    servicesJoin: " und ",
+    mapLoading: "Karte wird geladen…",
+    mapTitle: "Karte",
+    gallery: {
+      open: "Foto öffnen",
+      dialog: "Galerie",
+      close: "Schließen",
+      prev: "Vorheriges Foto",
+      next: "Nächstes Foto",
+    },
+    form: {
+      name: "Vor- und Nachname *",
+      phone: "Telefon *",
+      email: "E-Mail",
+      package: "Paket",
+      undecided: "Noch nicht entschieden",
+      packagesGroup: "Pakete",
+      servicesGroup: "Zusatzleistungen",
+      date: "Wunschdatum",
+      guests: "Anzahl der Gäste",
+      message: "Nachricht",
+      messagePlaceholder: "Anlass, Anzahl der Nächte, besondere Wünsche (Frühstück, privates Grillen…)",
+      sending: "Wird gesendet…",
+      submit: "Anfrage senden",
+      or: "oder",
+      copied: "Nachricht kopiert — fügen Sie sie in den Viber-Chat ein.",
+      hint: "WhatsApp und Viber öffnen eine Nachricht mit den Angaben aus dem Formular. Preise und Verfügbarkeit auf Anfrage.",
+      privacy: "Ihre Angaben verwenden wir nur, um Ihnen zu antworten.",
+      privacyLink: "Datenschutzerklärung",
+      sentEyebrow: "Anfrage gesendet",
+      thanks: "Vielen Dank!",
+      urgent: (phone: string) => `Wenn es eilig ist, rufen Sie uns an: ${phone}.`,
+      msgHello: (name: string) => `Hallo, ich interessiere mich für eine Buchung in der ${name}.`,
+      msgPackage: "Paket",
+      msgDate: "Datum",
+      msgGuests: "Anzahl der Gäste",
+    },
+    notFound: {
+      title: "Diese Seite gibt es nicht",
+      text: "Der Link ist vielleicht veraltet. Zurück zur Startseite oder sehen Sie sich unsere Pakete an.",
     },
   },
 } as const;

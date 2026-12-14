@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Politika privatnosti i kolačića",
   description:
     "Kako Vila 4 Masline & Spa koristi podatke iz upita, poruka i statistike posjeta, koje kolačiće sajt koristi i kako da promijenite saglasnost.",
-  alternates: alternates("/privatnost", "/en/privacy", "sr"),
+  alternates: alternates("privacy", "sr"),
 };
 
 export default function Page() {

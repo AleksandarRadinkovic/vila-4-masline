@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Analytics } from "@/components/Analytics";
 import { consentDefaultsScript, GA_ENABLED } from "@/lib/analytics";
 import { businessJsonLd, JsonLdScript } from "@/lib/jsonld";
+import { alternates } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
     "Vila 4 Masline",
     "Villa Four Olives",
   ],
-  alternates: { canonical: "/", languages: { "sr-BA": "/", en: "/en", "x-default": "/" } },
+  alternates: alternates("home", "sr"),
   openGraph: {
     type: "website",
     locale: site.locale,

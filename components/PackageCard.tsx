@@ -17,7 +17,7 @@ export function PackageCard({ pkg, lang }: { pkg: Package; lang: Lang }) {
       <Link href={href} transitionTypes={["nav-forward"]} className="relative block aspect-[4/3] overflow-hidden" tabIndex={-1} aria-hidden>
         <ViewTransition name={`pkg-${pkg.slug}`} share="morph" default="none">
           <div className="absolute inset-0">
-        <Photo
+        <Photo lang={lang}
           image={packageImages[pkg.slug]}
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="h-full w-full"

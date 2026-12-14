@@ -20,7 +20,7 @@ export function PackagesPage({ lang }: { lang: Lang }) {
         ])}
       />
       <section className="relative flex min-h-[56svh] items-end overflow-hidden bg-pine-900 text-cream">
-        <Photo image={images.poolAerial} sizes="100vw" preload className="absolute inset-0" imgClassName="hero-zoom" />
+        <Photo lang={lang} image={images.poolAerial} sizes="100vw" preload className="absolute inset-0" imgClassName="hero-zoom" />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(29_43_33/0.6),rgb(20_28_22/0.85))]" />
         <div className="container-x relative pb-16 pt-32">
           <SectionHeading as="h1" tone="light" eyebrow={packagesIntro.eyebrow} title={t.packagesHeroTitle} />

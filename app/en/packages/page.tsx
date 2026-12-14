@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Packages — villa rental, weekend breaks, parties and spa",
   description:
     "Six packages at Villa Four Olives & Spa: Luxury & Spa, Private Villa, Pool & Celebration, Weekend Escape, Day Retreat and Romantic Spa — 15 min from Banja Luka.",
-  alternates: alternates("/paketi", "/en/packages", "en"),
+  alternates: alternates("packages", "en"),
 };
 
 export default function Page() {

@@ -1,6 +1,7 @@
 /**
  * Dvojezični sajt: srpski (podrazumijevani, bez prefiksa) i engleski (/en).
- * Rute: "/" ↔ "/en", "/paketi" ↔ "/en/packages", "/paketi/[slug]" ↔ "/en/packages/[slug]", "/privatnost" ↔ "/en/privacy".
+ * Rute: "/" ↔ "/en", "/paketi" ↔ "/en/packages", "/paketi/[slug]" ↔ "/en/packages/[slug]", "/cjenovnik" ↔ "/en/prices",
+ * "/video" ↔ "/en/video", "/privatnost" ↔ "/en/privacy".
  * Svi tekstovi interfejsa (dugmad, meni, forma, footer) su u `ui` ispod; sadržaj stranica je u content/<lang>/.
  */
 
@@ -19,8 +20,18 @@ export const packagesHref = (lang: Lang) => (lang === "en" ? "/en/packages" : "/
 export const packageHref = (lang: Lang, slug: string) => `${packagesHref(lang)}/${slug}`;
 /** Politika privatnosti i kolačića */
 export const privacyHref = (lang: Lang) => (lang === "en" ? "/en/privacy" : "/privatnost");
+/** Cjenovnik */
+export const pricesHref = (lang: Lang) => (lang === "en" ? "/en/prices" : "/cjenovnik");
+/** Video stranica (cijeli film o vili) */
+export const videoHref = (lang: Lang) => (lang === "en" ? "/en/video" : "/video");
 /** Sekcija na početnoj, npr. section(lang, "upit") */
 export const sectionHref = (lang: Lang, id: string) => `${lang === "en" ? "/en" : "/"}#${id}`;
+
+/** Link stavke glavnog menija: sekcija naslovne (`id`) ili posebna stranica (`page`) */
+export function navHref(lang: Lang, item: { readonly id: string } | { readonly page: "prices" | "video" }) {
+  if ("page" in item) return item.page === "prices" ? pricesHref(lang) : videoHref(lang);
+  return sectionHref(lang, item.id);
+}
 
 /** Ista stranica na drugom jeziku (za prekidač SR / EN) */
 export function switchLangPath(pathname: string, to: Lang): string {
@@ -30,11 +41,13 @@ export function switchLangPath(pathname: string, to: Lang): string {
     if (pathname === "/") return "/en";
     if (pathname.startsWith("/paketi")) return pathname.replace(/^\/paketi/, "/en/packages");
     if (pathname === "/privatnost") return "/en/privacy";
+    if (pathname === "/cjenovnik") return "/en/prices";
     return `/en${pathname}`;
   }
   if (pathname === "/en") return "/";
   if (pathname.startsWith("/en/packages")) return pathname.replace(/^\/en\/packages/, "/paketi");
   if (pathname === "/en/privacy") return "/privatnost";
+  if (pathname === "/en/prices") return "/cjenovnik";
   return pathname.replace(/^\/en/, "") || "/";
 }
 
@@ -50,12 +63,14 @@ export const ui = {
   sr: {
     skip: "Preskoči na sadržaj",
     homeAria: "naslovna",
+    /** Glavni meni: `id` = sekcija na naslovnoj, `page` = posebna stranica */
     nav: [
       { id: "o-vili", label: "O vili" },
-      { id: "sadrzaji", label: "Sadržaji" },
+      { id: "sobe", label: "Sobe" },
       { id: "paketi", label: "Paketi" },
-      { id: "prilike", label: "Prilike" },
+      { page: "prices", label: "Cjenovnik" },
       { id: "galerija", label: "Galerija" },
+      { page: "video", label: "Video" },
       { id: "lokacija", label: "Lokacija" },
     ],
     navMain: "Glavna navigacija",
@@ -76,6 +91,14 @@ export const ui = {
       msg: (villa: string, pkg?: string) =>
         `Zdravo! Želio/la bih da rezervišem ${pkg ? `paket „${pkg}“` : "termin"} u vili ${villa}.\n\nDatum: \nBroj gostiju: `,
     },
+    viber: {
+      book: "Pišite na Viber",
+      short: "Viber",
+      float: "Pišite nam na Viber",
+      /** Viber ne prima tekst u linku: poruka se kopira, gost je samo zalijepi */
+      copied: "Poruka je kopirana — zalijepite je u Viber razgovor.",
+      notOpened: (phone: string) => `Viber se nije otvorio? Dodajte broj ${phone} u Viber i pišite nam.`,
+    },
     footer: { packages: "Paketi", contact: "Kontakt", privacy: "Privatnost", cookies: "Kolačići" },
     home: "Naslovna",
     packages: "Paketi",
@@ -92,6 +115,17 @@ export const ui = {
     notIncluded: "Nije uključeno",
     pricesOnRequest: "Cijene i dostupne termine šaljemo na upit.",
     pricesOnRequestLong: "Cijene i dostupne termine šaljemo na upit, prema paketu, datumu i broju gostiju.",
+    pricesLead: "Cijene zavise od paketa, dana u sedmici i sezone. Dostupne termine šaljemo na upit.",
+    seePrices: "Pogledajte cjenovnik",
+    prices: "Cjenovnik",
+    video: {
+      title: "Vila 4 Masline iz zraka",
+      eyebrow: "Video",
+      lead: "Pogledajte cijelo imanje — kuću, bazen, ljetnikovac, SPA zonu i sportske terene.",
+      label: "Video: Vila 4 Masline & Spa iz zraka",
+      fallback: "Vaš preglednik ne može da pusti video.",
+      download: "Otvorite video",
+    },
     arrangeService: "Dogovorite uslugu",
     openMaps: "Otvori u Google Maps",
     callOrWrite: "Pozovite ili pišite na Viber i WhatsApp.",
@@ -145,10 +179,11 @@ export const ui = {
     homeAria: "home",
     nav: [
       { id: "o-vili", label: "The villa" },
-      { id: "sadrzaji", label: "Amenities" },
+      { id: "sobe", label: "Bedrooms" },
       { id: "paketi", label: "Packages" },
-      { id: "prilike", label: "Occasions" },
+      { page: "prices", label: "Prices" },
       { id: "galerija", label: "Gallery" },
+      { page: "video", label: "Video" },
       { id: "lokacija", label: "Location" },
     ],
     navMain: "Main navigation",
@@ -168,6 +203,13 @@ export const ui = {
       msg: (villa: string, pkg?: string) =>
         `Hello! I'd like to book ${pkg ? `the "${pkg}" package` : "a stay"} at ${villa}.\n\nDate: \nGuests: `,
     },
+    viber: {
+      book: "Message us on Viber",
+      short: "Viber",
+      float: "Message us on Viber",
+      copied: "Message copied — paste it into the Viber chat.",
+      notOpened: (phone: string) => `Viber didn't open? Add ${phone} in Viber and message us.`,
+    },
     footer: { packages: "Packages", contact: "Contact", privacy: "Privacy", cookies: "Cookies" },
     home: "Home",
     packages: "Packages",
@@ -184,6 +226,17 @@ export const ui = {
     notIncluded: "Not included",
     pricesOnRequest: "Prices and availability on request.",
     pricesOnRequestLong: "Prices and available dates are sent on request, based on the package, date and number of guests.",
+    pricesLead: "Prices depend on the package, day of the week and season. Available dates on request.",
+    seePrices: "See the price list",
+    prices: "Prices",
+    video: {
+      title: "Vila 4 Masline from above",
+      eyebrow: "Video",
+      lead: "See the whole estate — the house, pool, summer house, SPA zone and sports courts.",
+      label: "Video: Vila 4 Masline & Spa from above",
+      fallback: "Your browser can't play this video.",
+      download: "Open the video",
+    },
     arrangeService: "Arrange this service",
     openMaps: "Open in Google Maps",
     callOrWrite: "Call us or message us on Viber and WhatsApp.",

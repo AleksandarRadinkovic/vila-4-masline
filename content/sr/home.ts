@@ -8,9 +8,9 @@ export const hero = {
   lead: "Privatna vila sa bazenom, jacuzzijem i saunom — za odmor, wellness i proslave koje se pamte.",
   primaryCta: "Pošaljite upit",
   secondaryCta: "Pozovite",
-  /** Opis postera (prvi kadar videa) za čitače ekrana */
-  videoAlt: "Vila 4 Masline iz zraka — kuća, terasa sa ležaljkama i bazen",
-  video: { pause: "Zaustavi video", play: "Pokreni video", scroll: "Pomjerite se na sadržaj" },
+  /** Natpisi fotografija u slideru (redom kao u HomePage) */
+  slides: ["Bazen i vila", "Imanje iz zraka", "SPA zona — jacuzzi i sauna", "Ljetnikovac", "Bazen i ljetnikovac"],
+  slider: { pause: "Zaustavi smjenu fotografija", play: "Pokreni smjenu fotografija", slide: "Fotografija" },
 };
 
 export const about = {
@@ -128,7 +128,7 @@ export const galleryIntro = {
 export const locationIntro = {
   eyebrow: "Lokacija",
   title: "Nadomak grada, daleko od gužve",
-  text: "Vila se nalazi u Šušnjarima, u opštini Laktaši — svega 15 minuta vožnje od Banje Luke. Blizina grada omogućava jednostavan i brz dolazak, a ambijent vile osjećaj udaljenosti od svakodnevne vreve.",
+  text: "Vila se nalazi u Šušnjarima, na području Grada Laktaši — svega 15 minuta vožnje od Banje Luke. Blizina grada omogućava jednostavan i brz dolazak, a ambijent vile osjećaj udaljenosti od svakodnevne vreve.",
 };
 
 export const inquiryIntro = {
@@ -136,3 +136,112 @@ export const inquiryIntro = {
   title: "Ne rezervišite samo prostor. Rezervišite doživljaj.",
   text: "Pošaljite upit za željeni termin i paket — javićemo vam se sa dostupnošću i svim detaljima. Ako vam je brže, pozovite ili pišite na Viber i WhatsApp.",
 };
+
+export const roomsIntro = {
+  eyebrow: "Spavaće sobe",
+  title: "Četiri sobe, svaka sa svojim karakterom",
+  text: "Kuća ima četiri spavaće sobe na spratu, sa klima uređajem u svakoj. Kliknite na fotografiju za veći prikaz.",
+};
+
+/** Spavaće sobe — redom kao fotografije u `roomImages` (lib/images.ts) */
+export const rooms: { name: string; bed: string; features: string[] }[] = [
+  {
+    name: "Spavaća soba 1",
+    bed: "Bračni krevet",
+    features: ["Izlaz na balkon", "Kupatilo uz sobu", "Ormar sa ogledalom", "Klima uređaj"],
+  },
+  {
+    name: "Spavaća soba 2",
+    bed: "Krevet",
+    features: ["Gaming kutak sa monitorom", "Radni sto", "Klima uređaj"],
+  },
+  {
+    name: "Spavaća soba 3",
+    bed: "Bračni krevet",
+    features: ["Toaletni sto sa osvijetljenim ogledalom", "Klizni ormar sa ogledalom", "Izlaz na balkon", "Klima uređaj"],
+  },
+  {
+    name: "Spavaća soba 4",
+    bed: "Bračni krevet",
+    features: ["Izlaz na balkon", "Veliki ormar i komoda", "Klima uređaj"],
+  },
+];
+
+export const equipmentIntro = {
+  eyebrow: "Oprema",
+  title: "Sve što vam treba, već je tu",
+  text: "Kompletno opremljena kuća, ljetnikovac i SPA zona — dođete sa stvarima, ostalo vas čeka.",
+};
+
+export type EquipmentGroup = {
+  key: "kitchen" | "living" | "summer" | "spa" | "rooms" | "outdoor";
+  title: string;
+  items: string[];
+};
+
+export const equipment: EquipmentGroup[] = [
+  {
+    key: "kitchen",
+    title: "Kuhinja u kući",
+    items: [
+      "Automatski aparat za espresso i kafu sa mlijekom",
+      "Ugradna rerna (Gorenje)",
+      "Ugradna mikrotalasna (Gorenje)",
+      "Indukciona ploča za kuvanje",
+      "Kosa napa",
+      "Side-by-side frižider sa aparatom za vodu i led",
+      "Trpezarijski sto za šest osoba",
+    ],
+  },
+  {
+    key: "living",
+    title: "Dnevni boravak",
+    items: ["Veliki TV na zidu", "Električni kamin", "Kožne garniture za sjedenje", "Zvučnik", "Klima uređaj"],
+  },
+  {
+    key: "summer",
+    title: "Ljetnikovac i pečenjara",
+    items: [
+      "Zidana pečenjara i roštilj",
+      "Kuhinja sa rernom i pločom za kuvanje",
+      "Frižider sa aparatom za vodu",
+      "Vitrina za hlađenje pića",
+      "Muzička linija sa zvučnicima",
+      "Kuhinjsko ostrvo i sudopera",
+      "Dugi trpezarijski sto za veće društvo",
+    ],
+  },
+  {
+    key: "spa",
+    title: "SPA zona",
+    items: [
+      "Hidromasažni jacuzzi",
+      "Finska sauna (Harvia grijač)",
+      "Tuš kabina",
+      "Kupatilo sa osvijetljenim ogledalom",
+      "Klima uređaj",
+    ],
+  },
+  {
+    key: "rooms",
+    title: "Sobe i kupatila",
+    items: [
+      "Četiri spavaće sobe sa klima uređajem",
+      "Tri kupatila sa tuš kabinom",
+      "Ormari sa ogledalom",
+      "Balkoni uz tri sobe",
+    ],
+  },
+  {
+    key: "outdoor",
+    title: "Dvorište",
+    items: [
+      "Bazen sa ležaljkama i suncobranima",
+      "Ratan garnitura i trpezarijski sto na terasi",
+      "Sto za stoni tenis pod pergolom",
+      "Košarkaški teren",
+      "Vrt sa maslinama",
+      "Garaža",
+    ],
+  },
+];

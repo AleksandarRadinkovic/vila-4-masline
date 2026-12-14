@@ -3,9 +3,10 @@ import Link from "next/link";
 import { getContent } from "@/lib/content";
 import { type Lang, packageHref, privacyHref, ui } from "@/lib/i18n";
 import { logo } from "@/lib/images";
-import { mapsUrl, site } from "@/lib/site";
+import { mapsUrl, site, whatsappLink } from "@/lib/site";
 import { CookieSettingsLink } from "./CookieSettingsLink";
 import { FacebookIcon, InstagramIcon, PhoneIcon, PinIcon, ViberIcon, WhatsAppIcon } from "./Icons";
+import { ViberLink } from "./ViberLink";
 
 export function Footer({ lang }: { lang: Lang }) {
   const t = ui[lang].footer;
@@ -55,14 +56,14 @@ export function Footer({ lang }: { lang: Lang }) {
                 </a>
               </li>
               <li className="flex gap-3">
-                <a href={site.phone.viber} className="flex items-center gap-2 hover:text-cream">
-                  <ViberIcon className="h-5 w-5" /> Viber
-                </a>
+                <ViberLink lang={lang} className="flex items-center gap-2 hover:text-cream">
+                  <ViberIcon className="h-5 w-5 text-viber-soft" /> Viber
+                </ViberLink>
                 <span aria-hidden className="text-cream/30">
                   ·
                 </span>
-                <a href={site.phone.whatsapp} target="_blank" rel="noopener" className="flex items-center gap-2 hover:text-cream">
-                  <WhatsAppIcon className="h-5 w-5" /> WhatsApp
+                <a href={whatsappLink(ui[lang].wa.msg(site.name))} target="_blank" rel="noopener" className="flex items-center gap-2 hover:text-cream">
+                  <WhatsAppIcon className="h-5 w-5 text-wa" /> WhatsApp
                 </a>
               </li>
               <li>

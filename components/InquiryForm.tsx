@@ -7,6 +7,7 @@ import { type Lang, privacyHref, ui } from "@/lib/i18n";
 import { track } from "@/lib/analytics";
 import { site, whatsappLink } from "@/lib/site";
 import { ViberIcon, WhatsAppIcon } from "./Icons";
+import { ViberLink } from "./ViberLink";
 import { INQUIRY_EVENT } from "./InquiryLink";
 
 type Option = { value: string; label: string };
@@ -24,7 +25,6 @@ export function InquiryForm({
   const [state, action, pending] = useActionState<InquiryState, FormData>(sendInquiry, { status: "idle" });
   const [pkg, setPkg] = useState("");
   const [minDate, setMinDate] = useState<string>();
-  const [copied, setCopied] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const allOptions = [...packageOptions, ...serviceOptions];
 
@@ -54,17 +54,6 @@ export function InquiryForm({
       get("name") && `\n${get("name")}${get("phone") ? `, ${get("phone")}` : ""}`,
     ];
     return lines.filter(Boolean).join("\n");
-  }
-
-  async function viaViber() {
-    try {
-      await navigator.clipboard.writeText(buildMessage());
-      setCopied(true);
-      setTimeout(() => setCopied(false), 6000);
-    } catch {
-      /* clipboard nije dostupan — samo otvaramo Viber */
-    }
-    window.location.href = site.phone.viber;
   }
 
   const pkgLabel = allOptions.find((o) => o.value === pkg)?.label;
@@ -218,22 +207,14 @@ export function InquiryForm({
           }}
           className="btn btn-ghost"
         >
-          <WhatsAppIcon className="h-5 w-5" /> WhatsApp
+          <WhatsAppIcon className="h-5 w-5 text-wa" /> WhatsApp
         </a>
-        <a
-          href={site.phone.viber}
-          data-package={pkgLabel}
-          onClick={(e) => {
-            e.preventDefault();
-            viaViber();
-          }}
-          className="btn btn-ghost"
-        >
-          <ViberIcon className="h-5 w-5" /> Viber
-        </a>
+        <ViberLink lang={lang} pkg={pkgLabel} message={buildMessage} className="btn btn-ghost">
+          <ViberIcon className="h-5 w-5 text-viber" /> Viber
+        </ViberLink>
       </div>
       <p className="mt-4 text-xs text-ink-soft" aria-live="polite">
-        {copied ? t.copied : t.hint}
+        {t.hint}
       </p>
       <p className="mt-1 text-xs text-ink-soft">
         {t.privacy}{" "}

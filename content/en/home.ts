@@ -9,8 +9,8 @@ export const hero = {
   lead: "A private villa with a pool, jacuzzi and sauna — for getaways, wellness and celebrations to remember.",
   primaryCta: "Send an enquiry",
   secondaryCta: "Call us",
-  videoAlt: "Vila 4 Masline from above — the house, sun terrace and pool",
-  video: { pause: "Pause video", play: "Play video", scroll: "Scroll to content" },
+  slides: ["Pool & villa", "The estate from above", "SPA — jacuzzi & sauna", "Summer house", "Pool & summer house"],
+  slider: { pause: "Pause slideshow", play: "Play slideshow", slide: "Photo" },
 };
 
 export const about = {
@@ -120,7 +120,7 @@ export const galleryIntro = {
 export const locationIntro = {
   eyebrow: "Location",
   title: "Close to the city, far from the crowds",
-  text: "The villa is in Šušnjari, in the municipality of Laktaši — only a 15-minute drive from Banja Luka. Getting here is quick and easy, yet the villa feels a world away from the everyday rush.",
+  text: "The villa is in Šušnjari, in the City of Laktaši — only a 15-minute drive from Banja Luka. Getting here is quick and easy, yet the villa feels a world away from the everyday rush.",
 };
 
 export const inquiryIntro = {
@@ -128,3 +128,101 @@ export const inquiryIntro = {
   title: "Don't just book a place. Book an experience.",
   text: "Send us an enquiry for your preferred dates and package — we'll get back to you with availability and all the details. If it's quicker, call us or message us on Viber or WhatsApp.",
 };
+
+export const roomsIntro = {
+  eyebrow: "Bedrooms",
+  title: "Four bedrooms, each with its own character",
+  text: "The house has four bedrooms upstairs, each with air conditioning. Tap a photo to see it larger.",
+};
+
+/** Bedrooms — in the same order as the photos in `roomImages` (lib/images.ts) */
+export const rooms: { name: string; bed: string; features: string[] }[] = [
+  {
+    name: "Bedroom 1",
+    bed: "Double bed",
+    features: ["Balcony access", "Adjoining bathroom", "Wardrobe with mirror", "Air conditioning"],
+  },
+  {
+    name: "Bedroom 2",
+    bed: "Bed",
+    features: ["Gaming corner with monitor", "Desk", "Air conditioning"],
+  },
+  {
+    name: "Bedroom 3",
+    bed: "Double bed",
+    features: ["Dressing table with lit mirror", "Sliding wardrobe with mirror", "Balcony access", "Air conditioning"],
+  },
+  {
+    name: "Bedroom 4",
+    bed: "Double bed",
+    features: ["Balcony access", "Large wardrobe and chest of drawers", "Air conditioning"],
+  },
+];
+
+export const equipmentIntro = {
+  eyebrow: "Equipment",
+  title: "Everything you need is already here",
+  text: "A fully equipped house, summer house and SPA zone — just bring your bags, the rest is waiting for you.",
+};
+
+export type EquipmentGroup = {
+  key: "kitchen" | "living" | "summer" | "spa" | "rooms" | "outdoor";
+  title: string;
+  items: string[];
+};
+
+export const equipment: EquipmentGroup[] = [
+  {
+    key: "kitchen",
+    title: "House kitchen",
+    items: [
+      "Bean-to-cup espresso machine with milk system",
+      "Built-in oven (Gorenje)",
+      "Built-in microwave (Gorenje)",
+      "Induction hob",
+      "Angled cooker hood",
+      "Side-by-side fridge with water and ice dispenser",
+      "Dining table for six",
+    ],
+  },
+  {
+    key: "living",
+    title: "Living room",
+    items: ["Large wall-mounted TV", "Electric fireplace", "Leather sofas", "Speaker", "Air conditioning"],
+  },
+  {
+    key: "summer",
+    title: "Summer house & BBQ",
+    items: [
+      "Built-in brick grill and BBQ",
+      "Kitchen with oven and hob",
+      "Fridge with water dispenser",
+      "Drinks cooler",
+      "Sound system with speakers",
+      "Kitchen island and sink",
+      "Long dining table for larger groups",
+    ],
+  },
+  {
+    key: "spa",
+    title: "SPA zone",
+    items: ["Hydromassage jacuzzi", "Finnish sauna (Harvia heater)", "Shower", "Bathroom with lit mirror", "Air conditioning"],
+  },
+  {
+    key: "rooms",
+    title: "Bedrooms & bathrooms",
+    items: ["Four air-conditioned bedrooms", "Three bathrooms with showers", "Wardrobes with mirrors", "Balconies off three bedrooms"],
+  },
+  {
+    key: "outdoor",
+    title: "Grounds",
+    items: [
+      "Pool with sun loungers and parasols",
+      "Rattan lounge set and dining table on the terrace",
+      "Table tennis under the pergola",
+      "Basketball court",
+      "Olive garden",
+      "Garage",
+    ],
+  },
+];

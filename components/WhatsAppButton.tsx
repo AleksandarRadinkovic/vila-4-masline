@@ -17,7 +17,7 @@ export function WhatsAppButton({
   lang: Lang;
   /** Naziv paketa za poruku */
   pkg?: string;
-  variant?: "solid" | "ghost-light";
+  variant?: "solid" | "ghost-light" | "ghost";
   label?: string;
   className?: string;
 }) {
@@ -28,9 +28,9 @@ export function WhatsAppButton({
       target="_blank"
       rel="noopener"
       data-package={pkg}
-      className={`btn ${variant === "solid" ? "btn-wa" : "btn-ghost-light"} ${className}`}
+      className={`btn ${variant === "solid" ? "btn-wa" : variant === "ghost" ? "btn-ghost" : "btn-ghost-light"} ${className}`}
     >
-      <WhatsAppIcon className={`h-[1.15rem] w-[1.15rem] ${variant === "solid" ? "" : "text-[#25d366]"}`} />
+      <WhatsAppIcon className={`h-[1.15rem] w-[1.15rem] ${variant === "solid" ? "" : "text-wa"}`} />
       {label ?? t.book}
     </a>
   );

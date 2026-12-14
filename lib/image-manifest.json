@@ -215,5 +215,176 @@
       1080,
       1600
     ]
+  },
+  "/images/sobe/soba-1-01.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/sobe/soba-1-02.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/sobe/soba-1-kupatilo.webp": {
+    "width": 1600,
+    "height": 2400,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/sobe/soba-2-01.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/sobe/soba-2-02.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/sobe/soba-2-03.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/sobe/soba-3-02.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/sobe/soba-3-03.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/sobe/soba-4-02.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/sobe/soba-4-03.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/oprema/aparat-za-kafu.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/oprema/kuhinja-rerna-mikrotalasna.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/oprema/frizider-side-by-side.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/oprema/dnevni-boravak-tv.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/oprema/kamin.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/oprema/ljetnikovac-kuhinja.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/oprema/sauna-harvia.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/oprema/jacuzzi-detalj.webp": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/images/oprema/kupatilo-prizemlje.webp": {
+    "width": 1600,
+    "height": 2400,
+    "widths": [
+      640,
+      1080,
+      1600
+    ]
   }
 }

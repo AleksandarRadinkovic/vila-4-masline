@@ -13,11 +13,13 @@ npm run lint
 
 | Putanja | Šta je |
 | --- | --- |
-| `app/(sr)/` | Srpske rute: `/`, `/paketi`, `/paketi/[slug]`, `/privatnost` |
-| `app/en/` | Engleske rute: `/en`, `/en/packages`, `/en/packages/[slug]`, `/en/privacy` |
-| `components/pages/` | Stranice (naslovna, paketi, paket, privatnost) — ista komponenta za oba jezika, prima `lang` |
-| `components/HeroVideo.tsx` | Video u hero sekciji naslovne (vidi „Hero video“) |
-| `public/video/` | Hero video (desktop/mobilni) i posteri — ide u git i na Vercel |
+| `app/(sr)/` | Srpske rute: `/`, `/paketi`, `/paketi/[slug]`, `/cjenovnik`, `/video`, `/privatnost` |
+| `app/en/` | Engleske rute: `/en`, `/en/packages`, `/en/packages/[slug]`, `/en/prices`, `/en/video`, `/en/privacy` |
+| `components/pages/` | Stranice (naslovna, paketi, paket, cjenovnik, video, privatnost) — ista komponenta za oba jezika, prima `lang` |
+| `components/HeroSlider.tsx` | Hero naslovne: fotografije koje se smjenjuju |
+| `components/Rooms.tsx` | Sekcija „Spavaće sobe“ (svaka soba označena, pregled fotografija) |
+| `content/sr/prices.ts` | **Cjenovnik** (sve cijene u KM) — `content/en/prices.ts` je prevod sa istim cijenama |
+| `public/video/` | Cijeli film o vili za stranicu `/video` (`vila-film.mp4`) i poster — ide u git i na Vercel |
 | `lib/i18n.ts` | Rute po jeziku, prekidač SR/EN, hreflang i **svi tekstovi interfejsa** (meni, dugmad, forma) |
 | `lib/content.ts` | Bira `content/sr` ili `content/en` |
 | `app/fonts/` | Self-hostovani fontovi (Gilda Display, Manrope; OFL), podskup latin + latin-ext |
@@ -42,7 +44,9 @@ npm run lint
 
 - **Paketi**: uredi `content/sr/packages.ts` i isti paket u `content/en/packages.ts` (slug mora biti isti). Kartice, podstranice, sitemap i padajuća lista u formi ažuriraju se sami. Novi paket dobija i sliku u `packageImages` u `lib/images.ts`.
 - **Telefon, Instagram/Facebook, lokacija**: `lib/site.ts`. Prazni linkovi za društvene mreže se ne prikazuju.
-- **Tekstovi naslovne**: `content/sr/home.ts`.
+- **Tekstovi naslovne**: `content/sr/home.ts` (uključujući spavaće sobe `rooms` i opremu `equipment`).
+- **Cjenovnik**: `content/sr/prices.ts` i isti red u `content/en/prices.ts`. Red sa `slug` vodi na stranicu paketa.
+- **Fotografije soba**: `roomImages` u `lib/images.ts` (redom soba 1–4, prva slika je glavna).
 - **Politika privatnosti**: `content/sr/privacy.ts` i `content/en/privacy.ts`. Kad se doda novi servis (npr. Meta Pixel), promijeni email ili način čuvanja podataka, ažuriraj tekst i datum `updated`.
 - **Boje**: blok `@theme` na vrhu `app/globals.css` (paleta je izvučena iz loga).
 
@@ -112,42 +116,24 @@ Dugmad „Rezerviši na WhatsApp“ (hero, kartice paketa, stranica paketa, mobi
 
 - Hero: naslov izranja red po red, fotografija polako zumira; podstranice isto.
 - Pri skrolu: elementi ulaze kaskadno (`data-reveal`), fotografije se otkrivaju odozdo (`data-reveal="clip"`), blagi paralaks.
-- Hero na naslovnoj je video (vidi „Hero video“), sa dugmetom za pauzu i diskretnim indikatorom za skrol.
+- Hero na naslovnoj je slider: fotografije se pretapaju uz spori zum, sa trakama napretka i dugmetom za pauzu.
 - Header je providan na vrhu, a pri skrolu dobija punu pozadinu i ostaje vidljiv; zlatna linija pokazuje napredak skrola.
 - Mobilni meni se otvara kao krug iz dugmeta, stavke ulaze jedna za drugom.
 - Prelaz između stranica (React `<ViewTransition>`): fotografija paketa "preleti" iz kartice u hero podstranice.
 - Sve je isključeno kad korisnik ima uključeno "smanji pokrete" (prefers-reduced-motion).
 
-## Hero video
+## Video stranica
 
-Hero naslovne (sr i en) pušta kratak dron snimak u pozadini (`components/HeroVideo.tsx`).
+Hero naslovne je ponovo slider sa fotografijama. Cijeli dron snimak (sa zvukom) je na posebnoj stranici `/video` (`/en/video`), u meniju „Video“. Gost ga pušta sam (kontrole, bez autoplay-a), a mp4 se ne preuzima dok se ne pritisne play (`preload="none"`).
 
-| Fajl | Za | Format |
-| --- | --- | --- |
-| `public/video/hero-desktop.mp4` | desktop, tablet, položen telefon | 1280×720, 12 s, H.264, bez zvuka, faststart, ~1,3 MB |
-| `public/video/hero-mobile.mp4` | telefon uspravno (`(orientation: portrait) and (max-width: 767px)`) | 720×1280, 12 s, ~1,15 MB |
-| `public/video/hero-*-poster.webp` | prvi kadar, prikazuje se odmah | ~50 KB |
+| Fajl | Format |
+| --- | --- |
+| `public/video/vila-film.mp4` | 720×1280, 45,7 s, H.264 + AAC 128 kbps, faststart, ~8,6 MB |
+| `public/video/vila-film-poster.webp` | kadar sa 1. sekunde |
 
-Kako radi:
-- **Poster je LCP**: `<picture>` sa uspravnim posterom za telefon i 16:9 za ostalo, `fetchPriority="high"`, u statičkom HTML-u.
-- **Video se dodaje 0,5 s poslije `load` događaja, kad je glavni thread slobodan** (`requestIdleCallback`), pa se pretopi preko postera. Poster je isti kao prvi kadar, pa čekanje nije vidljivo, a hidratacija i prvi klikovi ostaju brzi (Lighthouse TBT). Kašnjenje je `START_DELAY` u komponenti.
-- Preko videa nema `backdrop-filter`-a (blur bi se računao za svaki kadar). Verzija se bira preko `matchMedia` (ne preko `media` na `<source>`, koji Chrome ignoriše za video do verzije 120).
-- **Bez videa** (samo poster, mp4 se ne preuzima) kad je uključeno `prefers-reduced-motion`, `Save-Data` (`navigator.connection.saveData`) ili je veza 2G / slow-2G.
-- Video se **pauzira** kad hero nije na ekranu (IntersectionObserver) i kad je tab sakriven.
-- Dugme za pauzu dolje desno („Zaustavi video“ / „Pause video“, WCAG 2.2.2).
-
-Isječak je 22,5–34,5 s originala (`video/VILA 4 MASLINE 2.mp4`, uspravni dron snimak; original ne ide u git). Desktop verzija je izrezana na 16:9 tako da se vide kuća i bazen:
+Napravljeno iz originala (`video/VILA 4 MASLINE 2.mp4`, ne ide u git):
 
 ```bash
-ffmpeg -ss 22.5 -t 12 -i "video/VILA 4 MASLINE 2.mp4" -an -vf "crop=1080:608:0:800,scale=1280:720:flags=lanczos,fps=25,format=yuv420p" -c:v libx264 -preset veryfast -crf 27 -profile:v high -movflags +faststart public/video/hero-desktop.mp4
-ffmpeg -ss 22.5 -t 12 -i "video/VILA 4 MASLINE 2.mp4" -an -vf "scale=720:1280:flags=lanczos,fps=25,format=yuv420p" -c:v libx264 -preset veryfast -crf 28 -profile:v high -movflags +faststart public/video/hero-mobile.mp4
+ffmpeg -i "video/VILA 4 MASLINE 2.mp4" -vf "scale=720:1280:flags=lanczos,format=yuv420p" -c:v libx264 -preset veryfast -crf 24 -profile:v high -c:a aac -b:a 128k -movflags +faststart public/video/vila-film.mp4
+ffmpeg -ss 1 -i public/video/vila-film.mp4 -frames:v 1 -c:v libwebp -quality 78 public/video/vila-film-poster.webp
 ```
-
-Novi poster (prvi kadar videa) može se napraviti ovako:
-
-```bash
-ffmpeg -i public/video/hero-desktop.mp4 -frames:v 1 -c:v libwebp -quality 75 public/video/hero-desktop-poster.webp
-ffmpeg -i public/video/hero-mobile.mp4 -frames:v 1 -c:v libwebp -quality 75 public/video/hero-mobile-poster.webp
-```
-
-**Zamjena videa**: napravi nove fajlove istim komandama (promijeni `-ss` za početak, `-t` za dužinu i `crop=širina:visina:x:y` za kadar), zadrži iste nazive i veličinu do ~1,5 MB, pa commit i push. Ako se mijenja i kadar, napravi nove postere, jer prvi kadar videa i poster moraju biti isti (inače „skoči“ pri pretapanju). Alt tekst postera je `hero.videoAlt` u `content/*/home.ts`.

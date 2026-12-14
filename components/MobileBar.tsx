@@ -2,6 +2,7 @@ import Link from "next/link";
 import { type Lang, sectionHref, ui } from "@/lib/i18n";
 import { site, whatsappLink } from "@/lib/site";
 import { MailIcon, PhoneIcon, ViberIcon, WhatsAppIcon } from "./Icons";
+import { ViberLink } from "./ViberLink";
 
 /** Plutajuća traka na dnu ekrana na mobilnom: Pozovi / WhatsApp / Viber / Upit */
 export function MobileBar({ lang }: { lang: Lang }) {
@@ -17,13 +18,13 @@ export function MobileBar({ lang }: { lang: Lang }) {
           {t.call}
         </a>
         <a href={whatsappLink(wa.msg(site.name))} target="_blank" rel="noopener" className={item}>
-          <WhatsAppIcon className="h-5 w-5 text-[#25d366]" />
+          <WhatsAppIcon className="h-5 w-5 text-wa" />
           {wa.short}
         </a>
-        <a href={site.phone.viber} className={item}>
-          <ViberIcon className="h-5 w-5 text-gold-soft" />
+        <ViberLink lang={lang} className={item}>
+          <ViberIcon className="h-5 w-5 text-viber-soft" />
           {t.viber}
-        </a>
+        </ViberLink>
         <Link href={sectionHref(lang, "upit")} className={`${item} bg-gold/15`}>
           <MailIcon className="h-5 w-5 text-gold-soft" />
           {t.inquiry}

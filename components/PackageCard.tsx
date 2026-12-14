@@ -4,7 +4,8 @@ import type { Package } from "@/content/sr/packages";
 import { type Lang, packageHref, ui } from "@/lib/i18n";
 import { packageImages } from "@/lib/images";
 import { site, whatsappLink } from "@/lib/site";
-import { ArrowIcon, CheckIcon, MinusIcon, WhatsAppIcon } from "./Icons";
+import { ArrowIcon, CheckIcon, MinusIcon, ViberIcon, WhatsAppIcon } from "./Icons";
+import { ViberLink } from "./ViberLink";
 import { InquiryLink } from "./InquiryLink";
 import { Photo } from "./Photo";
 
@@ -76,6 +77,15 @@ export function PackageCard({ pkg, lang }: { pkg: Package; lang: Lang }) {
           >
             <WhatsAppIcon className="h-5 w-5" />
           </a>
+          <ViberLink
+            lang={lang}
+            pkg={pkg.name}
+            ariaLabel={`${t.viber.book}: ${pkg.name}`}
+            title={t.viber.book}
+            className="btn btn-viber -ml-4 aspect-square min-h-0 w-12 p-0"
+          >
+            <ViberIcon className="h-5 w-5" />
+          </ViberLink>
           <Link
             href={href}
             transitionTypes={["nav-forward"]}

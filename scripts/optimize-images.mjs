@@ -49,6 +49,27 @@ const LIST = [
   ["AKIG1324-HDR.jpg", "tereni/stoni-tenis-01"],
   ["AKIG1714-HDR.jpg", "sobe/soba-01"],
   ["AKIG1729-HDR.jpg", "sobe/soba-02"],
+  // Spavaće sobe (svaka soba posebno: 1 = smeđi prekrivač, balkon i kupatilo, 2 = dječija, 3 = toaletni sto, 4 = balkon)
+  ["AKIG1645-HDR.jpg", "sobe/soba-1-01"],
+  ["AKIG1663-HDR.jpg", "sobe/soba-1-02"],
+  ["AKIG1660-HDR.jpg", "sobe/soba-1-kupatilo"],
+  ["AKIG1669-HDR.jpg", "sobe/soba-2-01"],
+  ["AKIG1672-HDR.jpg", "sobe/soba-2-02"],
+  ["AKIG1693-HDR.jpg", "sobe/soba-2-03"],
+  ["AKIG1708-HDR.jpg", "sobe/soba-3-02"],
+  ["AKIG1726-HDR.jpg", "sobe/soba-3-03"],
+  ["AKIG1732-HDR.jpg", "sobe/soba-4-02"],
+  ["AKIG1738-HDR.jpg", "sobe/soba-4-03"],
+  // Oprema
+  ["AKIG1546-HDR.jpg", "oprema/aparat-za-kafu"],
+  ["AKIG1552-HDR.jpg", "oprema/kuhinja-rerna-mikrotalasna"],
+  ["AKIG1564-HDR.jpg", "oprema/frizider-side-by-side"],
+  ["AKIG1519-HDR.jpg", "oprema/dnevni-boravak-tv"],
+  ["AKIG1510-HDR.jpg", "oprema/kamin"],
+  ["AKIG1477-HDR.jpg", "oprema/ljetnikovac-kuhinja"],
+  ["AKIG1612-HDR.jpg", "oprema/sauna-harvia"],
+  ["AKIG1609-HDR.jpg", "oprema/jacuzzi-detalj"],
+  ["AKIG1624-HDR.jpg", "oprema/kupatilo-prizemlje"],
 ];
 
 const manifest = {};

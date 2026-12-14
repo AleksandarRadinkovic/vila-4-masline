@@ -5,6 +5,7 @@ import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { HtmlLang } from "./HtmlLang";
 import { MobileBar } from "./MobileBar";
+import { Toast } from "./Toast";
 import { WhatsAppFloat } from "./WhatsAppFloat";
 
 /** Header + footer + mobilna traka za jedan jezik. */
@@ -25,6 +26,7 @@ export function SiteChrome({ lang, children }: { lang: Lang; children: ReactNode
       <Footer lang={lang} />
       <MobileBar lang={lang} />
       <WhatsAppFloat lang={lang} />
+      <Toast />
     </>
   );
 }

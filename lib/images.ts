@@ -105,6 +105,31 @@ export const images = {
 
   bedroom: img("/images/sobe/soba-01.webp", "Spavaća soba sa bračnim krevetom i noćnim lampama"),
   bedroom2: img("/images/sobe/soba-02.webp", "Svijetla spavaća soba sa izlazom na balkon"),
+
+  // Spavaće sobe, po sobama (vidi `rooms` u content/sr/home.ts)
+  room1a: img("/images/sobe/soba-1-01.webp", "Spavaća soba 1 — bračni krevet i izlaz na balkon"),
+  room1b: img("/images/sobe/soba-1-02.webp", "Spavaća soba 1 — ormar sa ogledalom, klima i balkonska vrata"),
+  room1c: img("/images/sobe/soba-1-kupatilo.webp", "Spavaća soba 1 — kupatilo sa tuš kabinom uz sobu"),
+  room2a: img("/images/sobe/soba-2-01.webp", "Spavaća soba 2 — krevet i gaming kutak"),
+  room2b: img("/images/sobe/soba-2-02.webp", "Spavaća soba 2 — krevet, radni sto i klima"),
+  room2c: img("/images/sobe/soba-2-03.webp", "Spavaća soba 2 — gaming sto sa zakrivljenim monitorom"),
+  room3a: img("/images/sobe/soba-01.webp", "Spavaća soba 3 — bračni krevet sa noćnim lampama"),
+  room3b: img("/images/sobe/soba-3-02.webp", "Spavaća soba 3 — klizni ormar sa ogledalom i izlaz na balkon"),
+  room3c: img("/images/sobe/soba-3-03.webp", "Spavaća soba 3 — toaletni sto sa osvijetljenim ogledalom"),
+  room4a: img("/images/sobe/soba-02.webp", "Spavaća soba 4 — bračni krevet i izlaz na balkon"),
+  room4b: img("/images/sobe/soba-4-02.webp", "Spavaća soba 4 — veliki ormar sa ogledalom"),
+  room4c: img("/images/sobe/soba-4-03.webp", "Spavaća soba 4 — komoda, klima i balkonska vrata"),
+
+  // Oprema
+  coffee: img("/images/oprema/aparat-za-kafu.webp", "Automatski aparat za espresso i kafu sa mlijekom u kuhinji vile"),
+  ovens: img("/images/oprema/kuhinja-rerna-mikrotalasna.webp", "Ugradna rerna i mikrotalasna Gorenje, kosa napa i indukciona ploča"),
+  fridge: img("/images/oprema/frizider-side-by-side.webp", "Side-by-side frižider sa aparatom za vodu i led"),
+  tv: img("/images/oprema/dnevni-boravak-tv.webp", "Dnevni boravak sa velikim TV-om i kožnom garniturom"),
+  fireplace: img("/images/oprema/kamin.webp", "Električni kamin u dnevnom boravku"),
+  summerKitchen: img("/images/oprema/ljetnikovac-kuhinja.webp", "Kuhinja u ljetnikovcu sa vitrinom za piće, ostrvom i zidanom pečenjarom"),
+  saunaHeater: img("/images/oprema/sauna-harvia.webp", "Finska sauna sa Harvia grijačem i drvenim vjedrom"),
+  jacuzziJets: img("/images/oprema/jacuzzi-detalj.webp", "Hidromasažni jacuzzi sa mlaznicama i komandnom tablom"),
+  bathroom: img("/images/oprema/kupatilo-prizemlje.webp", "Kupatilo u kući sa lavaboom, ogledalom i grijačem za peškire"),
 } satisfies Record<string, SiteImage>;
 
 /** Slike kartica sadržaja (sekcija "Sadržaji") */
@@ -148,6 +173,32 @@ export const gallery: SiteImage[] = [
   images.spaBathroom,
   images.poolAerial,
 ];
+
+/** Slike spavaćih soba — redom: soba 1, 2, 3, 4 (tekstovi: `rooms` u content/sr/home.ts i content/en/home.ts) */
+export const roomImages: SiteImage[][] = [
+  [images.room1a, images.room1b, images.room1c],
+  [images.room2a, images.room2b, images.room2c],
+  [images.room3a, images.room3b, images.room3c],
+  [images.room4a, images.room4b, images.room4c],
+];
+
+/** Slike grupa opreme (sekcija "Oprema") — ključ odgovara `equipment[].key` u content/sr/home.ts i content/en/home.ts */
+export const equipmentImages = {
+  kitchen: images.coffee,
+  living: images.tv,
+  summer: images.summerKitchen,
+  spa: images.saunaHeater,
+  rooms: images.bathroom,
+  outdoor: images.pool2,
+} as const;
+
+/** Video stranica */
+export const film = {
+  src: "/video/vila-film.mp4",
+  poster: "/video/vila-film-poster.webp",
+  width: 720,
+  height: 1280,
+} as const;
 
 export const logo = {
   horizontal: { src: "/logo/logo-horizontal.webp", width: 520, height: 92 },

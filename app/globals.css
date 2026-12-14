@@ -7,6 +7,10 @@
  * Sve boje sajta su ovdje.
  */
 @theme {
+  /* Boje brendova za dugmad za poruke */
+  --color-wa: #25d366;
+  --color-viber: #7360f2;
+  --color-viber-soft: #a99dff;
   --color-cream: #f7f3eb;
   --color-sand: #ede5d6;
   --color-stone: #d5cab6;
@@ -126,6 +130,13 @@
   }
   .btn-wa:hover {
     background: #4be083;
+  }
+  .btn-viber {
+    background: var(--color-viber);
+    color: #fff;
+  }
+  .btn-viber:hover {
+    background: #8576f5;
   }
   .btn-ghost-light {
     border: 1px solid rgb(246 242 234 / 0.55);
@@ -255,6 +266,53 @@
 }
 .hero-zoom {
   animation: slow-zoom 2.6s var(--ease-soft) both;
+}
+
+/* Hero slider: nova slika se pretapa preko prethodne, uz spori zum */
+.hero-slide {
+  opacity: 0;
+  z-index: 0;
+}
+.hero-slide[data-state="prev"] {
+  opacity: 1;
+  z-index: 1;
+}
+.hero-slide[data-state="active"] {
+  opacity: 1;
+  z-index: 2;
+  transition: opacity 1.6s cubic-bezier(0.45, 0, 0.25, 1);
+}
+.hero-slide img {
+  scale: 1.1;
+}
+.hero-slide:is([data-state="active"], [data-state="prev"]) img {
+  scale: 1;
+  transition: scale 9s cubic-bezier(0.2, 0.4, 0.4, 1);
+}
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.hero-progress {
+  animation-name: hero-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+[data-paused] .hero-progress {
+  animation-play-state: paused;
+}
+.hero-caption {
+  animation: rise 0.8s var(--ease-soft) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-progress {
+    animation: none !important;
+    transform: scaleX(1);
+  }
 }
 
 /* Indikator za skrol u heru */

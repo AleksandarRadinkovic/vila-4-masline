@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Gallery } from "@/components/Gallery";
-import { HeroVideo } from "@/components/HeroVideo";
+import { HeroSlider } from "@/components/HeroSlider";
 import { ArrowIcon, CourtIcon, GrillIcon, HouseIcon, PhoneIcon, PinIcon, PoolIcon, SpaIcon } from "@/components/Icons";
 import { InquiryForm } from "@/components/InquiryForm";
 import { InquiryLink } from "@/components/InquiryLink";
@@ -9,11 +9,13 @@ import { MapEmbed } from "@/components/MapEmbed";
 import { PackageCard } from "@/components/PackageCard";
 import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
+import { Rooms } from "@/components/Rooms";
 import { SectionHeading } from "@/components/SectionHeading";
+import { ViberButton } from "@/components/ViberButton";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { getContent } from "@/lib/content";
-import { type Lang, packageHref, ui } from "@/lib/i18n";
-import { amenityImages, gallery, images, serviceImages } from "@/lib/images";
+import { type Lang, packageHref, pricesHref, ui } from "@/lib/i18n";
+import { amenityImages, equipmentImages, gallery, images, roomImages, serviceImages } from "@/lib/images";
 import { mapsUrl, site } from "@/lib/site";
 
 const amenityIcons = { spa: SpaIcon, pool: PoolIcon, bbq: GrillIcon, sports: CourtIcon, house: HouseIcon };
@@ -25,6 +27,8 @@ export function HomePage({ lang }: { lang: Lang }) {
     about,
     amenities,
     amenitiesIntro,
+    equipment,
+    equipmentIntro,
     galleryIntro,
     hero,
     inquiryIntro,
@@ -33,6 +37,8 @@ export function HomePage({ lang }: { lang: Lang }) {
     occasionsIntro,
     packagesIntro,
     packages,
+    rooms,
+    roomsIntro,
     specialServices,
   } = getContent(lang);
 
@@ -40,7 +46,16 @@ export function HomePage({ lang }: { lang: Lang }) {
     <>
       <Reveal />
       {/* HERO */}
-      <HeroVideo alt={hero.videoAlt} labels={hero.video} scrollTo="o-vili">
+      <HeroSlider
+        labels={hero.slider}
+        slides={[
+          { image: images.hero, label: hero.slides[0], position: "62% 60%" },
+          { image: images.aerial, label: hero.slides[1], position: "40% 60%" },
+          { image: images.spa, label: hero.slides[2], position: "72% 50%" },
+          { image: images.summerHouseInterior, label: hero.slides[3], position: "40% 50%" },
+          { image: images.poolSummerHouse, label: hero.slides[4], position: "50% 70%" },
+        ]}
+      >
         <div className="container-x relative pb-36 pt-32 md:pb-28">
           <p className="hero-in eyebrow text-gold-soft" style={delay(150)}>
             {hero.eyebrow}
@@ -66,6 +81,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               {hero.primaryCta}
             </InquiryLink>
             <WhatsAppButton lang={lang} variant="ghost-light" />
+            <ViberButton lang={lang} variant="ghost-light" />
             {/* Na mobilnom je poziv već u donjoj traci */}
             <a href={site.phone.tel} className="btn btn-ghost-light hidden sm:inline-flex">
               <PhoneIcon className="h-4 w-4" />
@@ -73,7 +89,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             </a>
           </div>
         </div>
-      </HeroVideo>
+      </HeroSlider>
 
       {/* O VILI */}
       <section id="o-vili" className="overflow-hidden py-24 md:py-36">
@@ -150,14 +166,51 @@ export function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
+      {/* SPAVAĆE SOBE */}
+      <section id="sobe" className="py-24 md:py-32">
+        <div className="container-x">
+          <SectionHeading {...roomsIntro} />
+          <div className="mt-14">
+            <Rooms rooms={rooms} photos={roomImages} lang={lang} />
+          </div>
+        </div>
+      </section>
+
+      {/* OPREMA */}
+      <section id="oprema" className="bg-sand py-24 md:py-32">
+        <div className="container-x">
+          <SectionHeading {...equipmentIntro} />
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {equipment.map((g) => (
+              <article key={g.key} data-reveal className="flex flex-col overflow-hidden bg-cream">
+                <Photo image={equipmentImages[g.key]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="aspect-[16/10]" />
+                <div className="flex-1 p-6 md:p-7">
+                  <h3 className="h-display text-2xl text-pine-800 md:text-3xl">{g.title}</h3>
+                  <ul className="mt-4 space-y-2.5 text-ink-soft">
+                    {g.items.map((item) => (
+                      <li key={item} className="relative pl-5 leading-snug before:absolute before:left-0 before:top-[0.55em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-gold">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* PAKETI */}
       <section id="paketi" className="py-24 md:py-32">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading {...packagesIntro} />
-            <p data-reveal className="max-w-xs text-sm leading-relaxed text-ink-soft md:text-right">
-              {t.pricesOnRequestLong}
-            </p>
+            <div data-reveal className="max-w-xs md:text-right">
+              <p className="text-sm leading-relaxed text-ink-soft">{t.pricesLead}</p>
+              <Link href={pricesHref(lang)} className="btn btn-ghost mt-4">
+                {t.seePrices}
+              </Link>
+            </div>
           </div>
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {packages.map((p) => (

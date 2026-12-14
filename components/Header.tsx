@@ -4,10 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
-import { homeHref, type Lang, langs, sectionHref, switchLangPath, ui } from "@/lib/i18n";
+import { homeHref, type Lang, langs, navHref, sectionHref, switchLangPath, ui } from "@/lib/i18n";
 import { logo } from "@/lib/images";
 import { mapsUrl, site, whatsappLink } from "@/lib/site";
 import { PhoneIcon, PinIcon, ViberIcon, WhatsAppIcon } from "./Icons";
+import { ViberLink } from "./ViberLink";
 
 /** Prekidač jezika: SR / EN — vodi na istu stranicu na drugom jeziku. */
 function LangSwitch({ lang, className = "", onNavigate }: { lang: Lang; className?: string; onNavigate?: () => void }) {
@@ -85,7 +86,7 @@ export function Header({ lang }: { lang: Lang }) {
     setOpen(false);
   };
   const solid = scrolled && !open;
-  const nav = t.nav.map((n) => ({ href: sectionHref(lang, n.id), label: n.label }));
+  const nav = t.nav.map((n) => ({ href: navHref(lang, n), label: n.label }));
 
   return (
     <header
@@ -132,7 +133,7 @@ export function Header({ lang }: { lang: Lang }) {
         </Link>
 
         <nav aria-label={t.navMain} className="hidden lg:block">
-          <ul className="flex items-center gap-6 whitespace-nowrap text-[0.74rem] font-semibold uppercase tracking-[0.16em] xl:gap-7">
+          <ul className="flex items-center gap-[1.1rem] whitespace-nowrap text-[0.72rem] font-semibold uppercase tracking-[0.14em] xl:gap-6 xl:text-[0.74rem] xl:tracking-[0.16em]">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="link-underline pb-1">
@@ -221,12 +222,12 @@ export function Header({ lang }: { lang: Lang }) {
                 <PhoneIcon className="h-5 w-5 text-gold-soft" />
                 {t.call}
               </a>
-              <a href={site.phone.viber} className="menu-chip">
-                <ViberIcon className="h-5 w-5 text-gold-soft" />
+              <ViberLink lang={lang} className="menu-chip">
+                <ViberIcon className="h-5 w-5 text-viber-soft" />
                 Viber
-              </a>
-              <a href={whatsappLink()} target="_blank" rel="noopener" className="menu-chip">
-                <WhatsAppIcon className="h-5 w-5 text-gold-soft" />
+              </ViberLink>
+              <a href={whatsappLink(t.wa.msg(site.name))} target="_blank" rel="noopener" className="menu-chip">
+                <WhatsAppIcon className="h-5 w-5 text-wa" />
                 WhatsApp
               </a>
             </div>

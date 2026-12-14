@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { ArrowIcon, CheckIcon, MinusIcon, PhoneIcon } from "@/components/Icons";
 import { InquiryLink } from "@/components/InquiryLink";
+import { ViberButton } from "@/components/ViberButton";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { PackageCard } from "@/components/PackageCard";
 import { Photo } from "@/components/Photo";
@@ -127,7 +128,10 @@ export function PackageDetail({ lang, slug }: { lang: Lang; slug: string }) {
                 </>
               )}
               <div className="mt-9 flex flex-col gap-3">
-                <WhatsAppButton lang={lang} pkg={pkg.name} />
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <WhatsAppButton lang={lang} pkg={pkg.name} label="WhatsApp" />
+                  <ViberButton lang={lang} pkg={pkg.name} label="Viber" />
+                </div>
                 <InquiryLink lang={lang} slug={pkg.slug} className="btn btn-primary">
                   {t.sendInquiryPackage}
                 </InquiryLink>

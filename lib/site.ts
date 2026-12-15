@@ -3,7 +3,7 @@
  * Sve što se pojavljuje na više mjesta (header, footer, JSON-LD, forme) mijenja se ovdje.
  */
 
-const PHONE_E164 = "+38765510369";
+const PHONE_E164 = "+38765303174";
 
 /** Primarna adresa sajta (apex vila4masline.com preusmjerava 308 na www). */
 export const PRODUCTION_URL = "https://www.vila4masline.com";
@@ -43,8 +43,8 @@ export const site = {
   },
 
   phone: {
-    display: "+387 65 510 369",
-    local: "065 510 369",
+    display: "+387 65 303 174",
+    local: "065 303 174",
     e164: PHONE_E164,
     tel: `tel:${PHONE_E164}`,
     whatsapp: `https://wa.me/${PHONE_E164.replace("+", "")}`,
